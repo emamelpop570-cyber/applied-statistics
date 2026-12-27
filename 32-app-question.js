@@ -30,7 +30,7 @@ function stepBoardHTML(q, s, i, idx) {
   const just = !hidden && UI.animated !== chKey(q.id, i) && isLast;
   if (just) UI.animated = chKey(q.id, i);
   const lines = hidden ? '<p class="bar chalwait">اكتب الناتج الأول، وبعدها الخطوة تظهر كاملة.</p>' : blocks.map((b, n) => b.k === 'ar'
-    ? `<p class="bar" data-line="${n}" ${just ? 'style="animation-delay:' + (n * 90) + 'ms"' : ''}>${paintNums(b.v, map)}</p>`
+    ? `<p class="bar" data-line="${n}" ${just ? 'style="animation-delay:' + (n * 90) + 'ms"' : ''}>${paintAr(b.v, map)}</p>`
     : `<div class="bf" data-line="${n}" ${just ? 'style="animation-delay:' + (n * 90) + 'ms"' : ''}>${paintNums(b.v, map)}</div>`).join('');
 
   const canSpeak = !!AR_VOICE;
@@ -79,16 +79,16 @@ function paintQuestion() {
     <span class="badge ${q.difficulty}">${DIFF[q.difficulty] || q.difficulty}</span>
     <span class="badge st-${status}">${STATUS_LABEL[status]}</span>
   </div>
-  <div class="qtext">${paintNums(q.question, map)}
+  <div class="qtext">${paintAr(q.question, map)}
     <span class="src">المصدر: <span dir="ltr" style="unicode-bidi:isolate">${esc(q.source)}</span></span>
   </div>
-  ${q.options && q.options.length ? `<ul class="options">${q.options.map(o => `<li>${paintNums(o, map)}</li>`).join('')}</ul>` : ''}
+  ${q.options && q.options.length ? `<ul class="options">${q.options.map(o => `<li>${paintAr(o, map)}</li>`).join('')}</ul>` : ''}
 
   ${laws.length ? `<div class="lawpin">
       <h4>القانون المستخدم</h4>
       <div class="nm">${esc(laws[0].name)}</div>
       ${boardBlocks(laws[0].formula).map(b => b.k === 'ar'
-        ? `<p class="bar lawar">${paintNums(b.v, map)}</p>`
+        ? `<p class="bar lawar">${paintAr(b.v, map)}</p>`
         : `<div class="bf">${paintNums(b.v, map)}</div>`).join('')}
       <details><summary>معنى الرموز${laws.length > 1 ? ' · و' + (laws.length - 1) + ' قانون تاني للسؤال' : ''}</summary>
         <ul>${laws.map(l => `<li><b>${esc(l.name)}</b>${l === laws[0] ? '' : `<div class="bf" style="margin:6px 0">${esc(l.formula)}</div>`}
@@ -155,7 +155,7 @@ function explainBlock(q, i) {
   return `<div class="explain">
     <h6>شرح الخطوة ${i + 1} بشكل أبسط</h6>
     ${lines.map(l => `<p class="ar"><b>${lab(l)}:</b></p>` + boardBlocks(l).map(b => b.k === 'ar'
-      ? `<p class="ar">${paintNums(b.v, map)}</p>` : `<div class="bf">${paintNums(b.v, map)}</div>`).join('')).join('')}
+      ? `<p class="ar">${paintAr(b.v, map)}</p>` : `<div class="bf">${paintNums(b.v, map)}</div>`).join('')).join('')}
     <p class="ar" style="font-size:12px;color:var(--muted)">ده نفس كلام الخطوة من الملف، مفكوك سطر سطر — مفيش رقم أو قانون اتغير.</p>
   </div>`;
 }
@@ -163,7 +163,7 @@ function explainBlock(q, i) {
 function answerBlock(q, status) {
   return `<div class="answer-card">
       <b>الإجابة النهائية</b>
-      <div class="val">${paintNums(q.answer, numMap(q))}</div>
+      <div class="val">${paintAr(q.answer, numMap(q))}</div>
     </div>
     <div class="status-row">
       <div class="lab">قيّم نفسك في السؤال ده:</div>
