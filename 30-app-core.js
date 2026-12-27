@@ -218,13 +218,52 @@ function speakLines(lines, stepEl) {
   });
 }
 
+/* fix runs: Arabic-bearing runs are prose, brackets move to the Arabic side */
+function fixRuns(rs) {
+  const out = rs.map(r => ({ t: r.t, v: r.v.trim() })).filter(r => r.v);
+  for (let i = 0; i < out.length; i++) {
+    const r = out[i];
+    if (r.t !== 'm') continue;
+    const cnt = (v, c) => (v.match(new RegExp('\\' + c, 'g')) || []).length;
+    while (cnt(r.v, '(') > cnt(r.v, ')') && /\($/.test(r.v)) {
+      const nx = out[i + 1];
+      if (!nx || nx.t !== 'a') break;
+      r.v = r.v.replace(/\s*\($/, '').trim();
+      nx.v = '(' + nx.v.trim();
+    }
+    while (cnt(r.v, ')') > cnt(r.v, '(') && /^\)/.test(r.v)) {
+      const pv = out[i - 1];
+      if (!pv || pv.t !== 'a') break;
+      r.v = r.v.replace(/^\s*\)/, '').trim();
+      pv.v = pv.v.trim() + ')';
+    }
+  }
+  out.forEach(r => { if (/[\u0600-\u06FF]/.test(r.v)) r.t = 'a'; });
+  return out.filter(r => r.v);
+}
 function lineItems(line) {
-  return mergeRuns(groupRuns(line)).map(r => ({ t: r.t, v: r.v.trim() })).filter(x => x.v);
+  return fixRuns(mergeRuns(groupRuns(line)).map(r => ({ t: r.t, v: r.v.trim() })));
+}
+/* Arabic paragraph: Latin and bracketed number lists isolated inline, never reordered */
+function paintAr(text, map) {
+  const s = String(text);
+  const re = /(\([^()]*\)|[A-Za-z][A-Za-z0-9_.^]*|\d+(?:[.,]\d+)?)/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(s)) !== null) {
+    const unit = m[0];
+    if (/[\u0600-\u06FF]/.test(unit)) continue;
+    if (m.index > last) out += paintNums(s.slice(last, m.index), map);
+    const cls = /^\(.*\)$/.test(unit) ? 'lat lat-list' : 'lat';
+    out += '<bdi class="' + cls + '" dir="ltr">' + paintNums(unit, map) + '</bdi>';
+    last = m.index + unit.length;
+  }
+  out += paintNums(s.slice(last), map);
+  return out;
 }
 /* board blocks: Arabic lines and formula blocks, in order, no script mixing */
 function boardBlocks(body) {
   const out = [];
-  String(body).split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+  String(body).split('\n').flatMap(l => String(l).split(/\s+\|\s+/)).map(l => l.trim()).filter(Boolean).forEach(line => {
     let cur = '';
     const flush = () => {
       const t = cur.replace(/^[،,؛;:\s]+/, '').replace(/\s*[،,]\s*$/, '').trim();
