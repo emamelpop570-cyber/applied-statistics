@@ -225,6 +225,101 @@ footer.foot{margin-top:40px; text-align:center; font-size:11.5px; color:var(--mu
   .game-card{padding:20px}
 }
 @media print{header.top,.controls,.toast{display:none} body{background:#fff}}
+
+/* ---------- numbers palette ---------- */
+:root{ --n1:#2f6f9f; --n2:#9a5b2f; --n3:#4a7a4f; --n4:#8a4a6a; --n5:#6b5b9a; --n6:#8a7a2f; }
+@media (prefers-color-scheme: dark){
+  :root{ --n1:#8fc0e6; --n2:#e0a878; --n3:#9ccfa0; --n4:#e0a0bf; --n5:#b8aae6; --n6:#dccb84; }
+}
+.inline-n{direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums; font-weight:600}
+
+/* ---------- board ---------- */
+.board-wrap{margin-top:18px}
+.board{position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:22px 24px 26px;
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 37px, var(--line-2) 37px, var(--line-2) 38px);
+  background-position:0 18px}
+.board::before{content:""; position:absolute; inset-inline-start:0; top:0; bottom:0; width:3px; border-radius:var(--r) 0 0 var(--r);
+  background:linear-gradient(to bottom, var(--accent), transparent 70%); opacity:.35}
+.bstep{padding:10px 0 16px; border-bottom:1px dashed var(--line-2); opacity:.55; transition:opacity .3s}
+.bstep:last-child{border-bottom:0}
+.bstep.cur{opacity:1}
+.bhead{display:flex; align-items:center; gap:9px; margin-bottom:8px; flex-wrap:wrap}
+.bnum{width:22px; height:22px; border-radius:7px; background:var(--accent-soft); color:var(--accent-ink);
+  display:grid; place-items:center; font-size:11.5px; font-weight:700; flex:none}
+.btitle{font-size:12.5px; font-weight:700; color:var(--ink-2)}
+.spk{margin-inline-start:auto; border:1px solid var(--line); background:var(--card); border-radius:999px;
+  width:28px; height:28px; display:grid; place-items:center; font-size:13px; color:var(--ink-2); padding:0}
+.spk:hover{border-color:var(--accent); color:var(--accent)}
+.bar{font-size:16px; line-height:1.95; color:var(--ink); margin:0 0 6px; padding:0 2px}
+.bar.speaking{background:var(--accent-soft); border-radius:6px}
+.bf{font-family:var(--mono); direction:ltr; unicode-bidi:isolate; text-align:left; background:var(--card-2);
+  border:1px solid var(--line-2); border-radius:10px; padding:9px 12px; margin:0 0 7px; font-size:13px;
+  line-height:1.8; white-space:pre-wrap; word-break:break-word; letter-spacing:0}
+.bf.speaking{background:var(--accent-soft)}
+@keyframes writeRTL{from{clip-path:inset(0 0 0 100%); opacity:.2} to{clip-path:inset(0 0 0 0); opacity:1}}
+@keyframes writeLTR{from{clip-path:inset(0 100% 0 0); opacity:.2} to{clip-path:inset(0 0 0 0); opacity:1}}
+.bstep.write .bar{animation:writeRTL .42s ease-out both}
+.bstep.write .bf{animation:writeLTR .46s ease-out both}
+.boardnext{margin-top:10px; text-align:center; font-size:12px; color:var(--muted); padding:10px; border:1px dashed var(--line); border-radius:12px}
+
+/* ---------- challenge ---------- */
+.challenge{margin:10px 0 4px; padding:12px 14px; border:1px dashed color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius:12px; background:color-mix(in srgb, var(--accent-soft) 45%, transparent)}
+.challenge label{display:block; font-size:12.5px; color:var(--accent-ink); font-weight:700; margin-bottom:8px}
+.chin{display:flex; gap:8px}
+.chin input{flex:1 1 auto; min-width:0; border:1px solid var(--line); background:var(--card); border-radius:10px;
+  padding:10px 12px; font-size:15px; font-family:inherit; letter-spacing:0; direction:rtl; text-align:right; color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.chin input::placeholder{color:var(--muted); opacity:.8; letter-spacing:0}
+.chin input:not(:placeholder-shown){direction:ltr; text-align:center; font-family:var(--mono); font-weight:600}
+.chin input:focus{outline:2px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset:1px}
+.chin .btn{padding:10px 16px; font-size:13.5px}
+.chalmsg{font-size:12.5px; margin:8px 0 0; font-weight:600}
+.chalmsg.ok{color:var(--ok)} .chalmsg.bad{color:var(--bad)}
+
+/* ---------- map ---------- */
+.route{position:relative; padding:6px 0 0 0}
+.route::before{content:""; position:absolute; inset-inline-start:17px; top:14px; bottom:18px; width:2px;
+  background:repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 12px)}
+.station{position:relative; padding:0 0 20px 0; padding-inline-start:44px}
+.shead{display:flex; align-items:center; gap:9px; margin-bottom:10px}
+.sdot{position:absolute; inset-inline-start:10px; width:16px; height:16px; border-radius:50%;
+  background:var(--card); border:2px solid var(--accent); margin-top:3px}
+.shead h3{font-size:14px; font-weight:700}
+.shead .sm{font-size:11.5px; color:var(--muted); margin-inline-start:auto; font-variant-numeric:tabular-nums}
+.nodes{display:flex; flex-wrap:wrap; gap:8px}
+.node{width:40px; height:40px; border-radius:50%; border:1.5px solid var(--line); background:var(--card);
+  color:var(--ink-2); font-size:12.5px; font-weight:700; display:grid; place-items:center; font-variant-numeric:tabular-nums; transition:.15s}
+.node:hover{transform:translateY(-1px); border-color:var(--accent)}
+.node.n-new{color:var(--muted); border-style:dashed}
+.node.n-run{border-color:var(--accent); color:var(--accent-ink); box-shadow:inset 0 0 0 4px var(--accent-soft)}
+.node.n-rev{border-color:var(--warm); color:var(--warm); background:var(--warm-soft)}
+.node.n-ok{border-color:var(--ok); color:#fff; background:var(--ok)}
+.node.n-solved{border-color:var(--accent); color:#fff; background:var(--accent)}
+.legend{display:flex; flex-wrap:wrap; gap:14px; margin-top:6px; padding:12px 4px; font-size:11.5px; color:var(--muted)}
+.legend span{display:flex; align-items:center; gap:6px}
+.legend .lg{width:13px; height:13px; border-radius:50%; border:1.5px solid var(--line); display:inline-block}
+.legend .lg.n-new{border-style:dashed}
+.legend .lg.n-run{border-color:var(--accent); box-shadow:inset 0 0 0 3px var(--accent-soft)}
+.legend .lg.n-rev{background:var(--warm-soft); border-color:var(--warm)}
+.legend .lg.n-ok{background:var(--ok); border-color:var(--ok)}
+.legend .lg.n-solved{background:var(--accent); border-color:var(--accent)}
+.viewtoggle{margin-inline-start:auto}
+
+@media (max-width:720px){
+  .board{padding:16px 15px 20px; background-position:0 14px}
+  .bar{font-size:15.5px}
+  .bf{font-size:12.5px}
+  .node{width:38px; height:38px; font-size:12px}
+  .station{padding-inline-start:38px}
+  .route::before{inset-inline-start:15px}
+  .sdot{inset-inline-start:8px}
+}
+
+.chalwait{color:var(--muted); font-size:13px; font-style:normal; padding:6px 0 2px}
+
+.lawpin .lawar{font-size:14px; line-height:1.7; margin:0 0 6px}
 /* reserved */
 </style>
 </head>
