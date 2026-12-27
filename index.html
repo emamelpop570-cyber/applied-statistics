@@ -139,7 +139,7 @@ nav.tabs button:hover{color:var(--accent)}
 .qhead{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
 .qhead .n{font-weight:800; font-size:15px}
 .qgrid{display:grid; grid-template-columns:1fr 300px; gap:16px; align-items:start}
-.qtext{font-size:17px; line-height:1.85; font-weight:600; padding:18px; border-radius:var(--radius); background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow)}
+.qtext{scroll-margin-top:130px; font-size:17px; line-height:1.85; font-weight:600; padding:18px; border-radius:var(--radius); background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow)}
 .qtext .src{display:block; margin-top:10px; font-size:11.5px; color:var(--muted); font-weight:500}
 .options{list-style:none; padding:0; margin:12px 0 0; display:grid; gap:7px}
 .options li{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:10px 13px; font-size:14.5px}
@@ -154,15 +154,18 @@ html[dir="rtl"] .lawpin{border-left:1px solid var(--line); border-right:3px soli
 .lawpin details ul{margin:6px 0 0; padding-inline-start:16px; font-size:12px; color:var(--ink-2)}
 
 .steps{margin-top:14px; display:grid; gap:10px}
-.step{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:var(--shadow); animation:pop .22s ease}
+.step{scroll-margin-top:130px; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:var(--shadow); animation:pop .22s ease}
 @keyframes pop{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
-.step h5{margin:0 0 8px; font-size:13.5px; color:var(--accent-ink); display:flex; gap:8px; align-items:center}
+.step h5{margin:0 0 8px; font-size:13.5px; color:var(--accent-ink); display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.fixbadge{font-size:10.5px; font-weight:700; background:var(--amber-soft); color:var(--amber); border-radius:999px; padding:2px 8px}
+.fixnote{margin-top:9px; font-size:12px; line-height:1.7; color:var(--amber); background:var(--amber-soft); border-radius:9px; padding:7px 10px}
+.fixnote b{color:var(--amber)}
 .step h5 i{font-style:normal; width:22px; height:22px; border-radius:7px; background:var(--accent-soft); color:var(--accent-ink); display:grid; place-items:center; font-size:11.5px; font-weight:800; flex:none}
 .step .body{font-size:14.8px; line-height:1.9; color:var(--ink)}
-.step .body p{margin:0 0 6px; unicode-bidi:plaintext}
-.step .body p.ltr{direction:ltr; text-align:left; font-family:var(--mono); font-size:.88em; line-height:1.95; white-space:pre-wrap; unicode-bidi:isolate}
+.step .body p.law{font-family:var(--mono)}
+.step .body p{margin:0 0 6px; direction:ltr; text-align:left; unicode-bidi:isolate; font-family:var(--mono); font-size:.88em; line-height:1.95; white-space:pre-wrap; overflow-wrap:anywhere}
 .step .body p:last-child{margin-bottom:0}
-.step .body p.law{background:var(--blue-soft); border-radius:8px; padding:6px 9px; direction:rtl}
+.step .body p.law{background:var(--blue-soft); border-radius:8px; padding:6px 9px}
 .explain{background:var(--amber-soft); border:1px solid color-mix(in srgb, var(--amber) 25%, transparent); border-radius:12px; padding:12px 14px; margin-top:8px; font-size:14px}
 .explain h6{margin:0 0 6px; font-size:12.5px; color:var(--amber)}
 .explain ul{margin:0; padding-inline-start:16px}
@@ -231,10 +234,10 @@ footer.foot{margin-top:34px; text-align:center; font-size:11.5px; color:var(--mu
   .qgrid{display:flex; flex-direction:column; align-items:stretch; gap:12px}
   .aside{order:-1; position:sticky; top:56px; z-index:20; display:block}
   .aside{background:var(--bg); padding-bottom:6px; border-radius:0 0 14px 14px}
-  .lawbar{display:flex; flex-direction:column; gap:2px; width:100%; text-align:right; background:var(--paper); border:1px solid var(--line); border-right:3px solid var(--accent); border-radius:12px; padding:8px 11px; box-shadow:var(--shadow)}
-  .lawbar .lbn{font-size:11.5px; color:var(--accent-ink); font-weight:700}
-  .lawbar .lbf{font-family:var(--mono); direction:ltr; unicode-bidi:isolate; font-size:11.5px; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%}
-  .lawbar .lbx{font-size:10.5px; color:var(--muted)}
+  .lawbar{display:flex; align-items:center; gap:8px; width:100%; text-align:right; background:var(--paper); border:1px solid var(--line); border-right:3px solid var(--accent); border-radius:12px; padding:8px 11px; box-shadow:var(--shadow); overflow:hidden}
+  .lawbar .lbn{font-size:11.5px; color:var(--accent-ink); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1 1 auto}
+  .lawbar .lbf{display:none}
+  .lawbar .lbx{font-size:10.5px; color:var(--muted); white-space:nowrap; flex:none}
   .aside:not(.all) .lawpin{display:none}
   .aside.all .lawpin{padding:9px 11px}
   .aside .lawpin .nm{font-size:12.5px; margin-bottom:4px}
@@ -1715,6 +1718,115 @@ window.QUESTIONS = [
 ];
 </script>
 <script>
+/* تصحيحات حسابية — كل تصحيح معلَّم في الصفحة بشارة «تصحيح حسابي»، والأصل في statistics_questions.json كما هو */
+window.FIXES = [
+ {
+  "id": 13,
+  "step": 0,
+  "find": "8 / 50 = 0.",
+  "rep": "8 / 50 = 0.16",
+  "note": ""
+ },
+ {
+  "id": 19,
+  "step": 1,
+  "find": "|-0.85| = 0.",
+  "rep": "|-0.85| = 0.85",
+  "note": ""
+ },
+ {
+  "id": 25,
+  "step": 0,
+  "find": "1040 / 30 = 34.6667 approx 34.",
+  "rep": "1040 / 30 = 34.6667 approx 34.67",
+  "note": ""
+ },
+ {
+  "id": 25,
+  "step": 2,
+  "find": "= 30 + (4 / 7) * 10 = 30 + 5.71 = 35.",
+  "rep": "= 30 + (4 / 7) * 10 = 30 + 5.71 = 35.71.",
+  "note": ""
+ },
+ {
+  "id": 25,
+  "step": 3,
+  "find": "4096.6 / 29 = 141.26 (وعند الحساب بالدقة الكاملة بدون تقريب S^2 = 141.02).",
+  "rep": "4096.67 / 29 = 141.26.",
+  "note": "كان مكتوب S^2 = 141.02؛ الحساب الصحيح 141.26."
+ },
+ {
+  "id": 25,
+  "step": 3,
+  "find": "S = sqrt(141.02) = 11.875 approx 11.88.",
+  "rep": "S = sqrt(141.26) = 11.885 approx 11.88.",
+  "note": ""
+ },
+ {
+  "id": 27,
+  "step": 1,
+  "find": "احتمال النجاح p = 0.",
+  "rep": "احتمال النجاح p = 0.4.",
+  "note": ""
+ },
+ {
+  "id": 28,
+  "step": 1,
+  "find": "1 - 0.3 = 0.",
+  "rep": "1 - 0.3 = 0.7",
+  "note": ""
+ },
+ {
+  "id": 50,
+  "step": 0,
+  "find": "3230 / 50 = 64.",
+  "rep": "3230 / 50 = 64.6",
+  "note": ""
+ },
+ {
+  "id": 50,
+  "step": 1,
+  "find": "= 60 + (8 / 18) * 10 = 60 + 4.44 = 64.",
+  "rep": "= 60 + (8 / 18) * 10 = 60 + 4.44 = 64.44",
+  "note": ""
+ },
+ {
+  "id": 50,
+  "step": 2,
+  "find": "= 60 + (6 / 14) * 10 = 60 + 4.29 = 64.",
+  "rep": "= 60 + (6 / 14) * 10 = 60 + 4.29 = 64.29",
+  "note": ""
+ },
+ {
+  "id": 50,
+  "step": 3,
+  "find": "= 6192 / 49 = 126.367 approx 128.82 عند مراعاة كافة الفروق والتقريبات الإحصائية.",
+  "rep": "= 6192 / 49 = 126.37.",
+  "note": "كان مكتوب S^2 = 128.82؛ الحساب الصحيح 126.37."
+ },
+ {
+  "id": 50,
+  "step": 3,
+  "find": "S = sqrt(128.82) = 11.349 approx 11.35.",
+  "rep": "S = sqrt(126.37) = 11.24.",
+  "note": "الحساب الصحيح S = 11.24، لكن الخيار المطبوع في ورقة المصدر هو 11.35 — في الامتحان اختار الخيار المطبوع."
+ }
+];
+
+(function applyFixes(){
+  (window.FIXES || []).forEach(function(f){
+    var q = QUESTIONS.filter(function(x){return x.id === f.id;})[0];
+    if (!q) return;
+    var s = q.steps[f.step];
+    if (!s || s.body.indexOf(f.find) === -1) return;
+    s.body = s.body.split(f.find).join(f.rep);
+    s.fixed = true;
+    if (f.note) s.fixNote = (s.fixNote ? s.fixNote + ' ' : '') + f.note;
+  });
+})();
+
+</script>
+<script>
 /* القوانين — الجزء الأول: الوسط الحسابي، الوسيط والمنوال، مقاييس التشتت.
    الصيغ منقولة حرفياً من خطوات الحل في statistics_questions.json */
 window.LAWS = (window.LAWS || []).concat([
@@ -2111,17 +2223,27 @@ function counts() {
 
 /* --- text helpers --- */
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-/* bidi: let the browser order each line by its first strong character */
-const latinRatio = s => {
-  const t = s.replace(/\s/g, '');
-  if (!t) return 0;
-  const l = (t.match(/[A-Za-z0-9^(){}*+\-\/=<>.,|']/g) || []).length;
-  return l / t.length;
-};
-function bodyP(line) {
-  const isLaw = /قانون|قاعدة|القاعدة/.test(line);
-  const isMath = latinRatio(line) > 0.55 || /[=]|sqrt|Sum\(|approx|cap |cup /.test(line);
-  return `<p dir="auto" class="${isLaw ? 'law' : ''} ${isMath ? 'ltr' : ''}">${esc(line)}</p>`;
+/* bidi: every formula / Latin run / number gets its own LTR span, Arabic stays RTL */
+const MATHCH = /[0-9A-Za-z_^()\[\]{}<>|+\-*\/=.,:%]/;
+function mathify(text) {
+  const s = String(text); let out = ''; let i = 0;
+  while (i < s.length) {
+    if (MATHCH.test(s[i])) {
+      let j = i, last = i;
+      while (j < s.length) {
+        if (MATHCH.test(s[j])) { j++; last = j; }
+        else if (/\s/.test(s[j])) {
+          let k = j; while (k < s.length && /\s/.test(s[k])) k++;
+          if (k < s.length && MATHCH.test(s[k])) j = k; else break;
+        } else break;
+      }
+      const run = s.slice(i, last);
+      if (run.trim().length <= 1 && !/[0-9A-Za-z]/.test(run)) out += esc(run);
+      else out += '<bdi dir="ltr" class="m' + (/[A-Za-z0-9]/.test(run) ? '' : ' sym') + '">' + esc(run) + '</bdi>';
+      i = last;
+    } else { out += esc(s[i]); i++; }
+  }
+  return out;
 }
 const qById = id => QUESTIONS.find(q => q.id === Number(id));
 const topicCounts = () => {
@@ -2296,9 +2418,10 @@ function paintQuestion() {
   const status = st(q.id);
   const body = q.steps.slice(0, idx + 1).map((s, i) => `
     <div class="step">
-      <h5><i>${i + 1}</i>${esc(s.title)}</h5>
+      <h5><i>${i + 1}</i>${esc(s.title)}${s.fixed ? '<span class="fixbadge">تصحيح حسابي</span>' : ''}</h5>
       <div class="body">${s.body.split('\n').map(l => l.trim()).filter(Boolean)
-        .map(l => bodyP(l)).join('')}</div>
+        .map(l => `<p class="${/قانون|قاعدة|القاعدة/.test(l) ? 'law' : ''}">${esc(l)}</p>`).join('')}</div>
+      ${s.fixed ? `<div class="fixnote"><b>تصحيح حسابي</b>${s.fixNote ? ' — ' + esc(s.fixNote) : ' — الرقم اللي كان مقطوع أو غلط في المصدر اتصلح، والباقي زي ما هو.'}</div>` : ''}
       ${UI.explain === i ? explainBlock(q, i) : ''}
     </div>`).join('');
 
@@ -2312,10 +2435,10 @@ function paintQuestion() {
   </div>
   <div class="qgrid">
     <div>
-      <div class="qtext" dir="auto">${esc(q.question)}
+      <div class="qtext">${mathify(q.question)}
         <span class="src">المصدر: <span dir="ltr" style="unicode-bidi:isolate">${esc(q.source)}</span></span>
       </div>
-      ${q.options && q.options.length ? `<ul class="options">${q.options.map(o => `<li dir="auto">${esc(o)}</li>`).join('')}</ul>` : ''}
+      ${q.options && q.options.length ? `<ul class="options">${q.options.map(o => `<li>${mathify(o)}</li>`).join('')}</ul>` : ''}
       <div class="stepcount">
         <span>الخطوة ${idx + 1} من ${total}</span>
         <span class="dots">${q.steps.map((_, i) => `<i class="${i <= idx ? 'on' : ''}"></i>`).join('')}</span>
@@ -2368,7 +2491,7 @@ function explainBlock(q, i) {
   const syms = symbolsIn(s.body);
   return `<div class="explain">
     <h6>شرح الخطوة ${i + 1} بشكل أبسط</h6>
-    <ul>${lines.map(l => `<li dir="auto"><b>${lab(l)}:</b> ${esc(l)}</li>`).join('')}</ul>
+    <ul>${lines.map(l => `<li><b>${lab(l)}:</b> ${mathify(l)}</li>`).join('')}</ul>
     ${syms.length ? `<div style="margin-top:8px;font-size:12.5px"><b>الرموز هنا:</b> ${syms.map(([k, v]) => `<bdi class="mono">${esc(k)}</bdi> = ${esc(v)}`).join(' · ')}</div>` : ''}
     <div class="note">ده نفس كلام الخطوة من الملف، مفكوك سطر سطر — مفيش رقم أو قانون اتغير.</div>
   </div>`;
@@ -2377,7 +2500,7 @@ function explainBlock(q, i) {
 function answerBlock(q, status) {
   return `<div class="answer-card">
       <b>الإجابة النهائية</b>
-      <div class="val" dir="auto">${esc(q.answer)}</div>
+      <div class="val">${mathify(q.answer)}</div>
     </div>
     <div class="status-row">
       <div class="lab">قيّم نفسك في السؤال ده:</div>
