@@ -156,3 +156,88 @@ document.getElementById('tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   go('#/' + b.dataset.view);
 });
+
+/* ---- number colours: a given number keeps its colour everywhere ---- */
+const PALETTE = ['--n1','--n2','--n3','--n4','--n5','--n6'];
+const normNum = t => String(t).replace(',', '.');
+function numMap(q) {
+  const toks = [];
+  (String(q.question).match(/\d+(?:[.,]\d+)?/g) || []).forEach(t => {
+    const k = normNum(t);
+    if (!toks.includes(k) && toks.length < 6) toks.push(k);
+  });
+  const m = {};
+  toks.forEach((t, i) => { m[t] = PALETTE[i % PALETTE.length]; });
+  return m;
+}
+const escRe = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function paintNums(text, map) {
+  const keys = Object.keys(map || {});
+  const out = esc(String(text));
+  if (!keys.length) return out;
+  const re = new RegExp('(?<![\\d.,])(' + keys.sort((a, b) => b.length - a.length).map(escRe).join('|') + ')(?![\\d.,])', 'g');
+  return out.replace(re, m => '<span class="inline-n" style="color:var(' + map[m] + ')">' + m + '</span>');
+}
+function stepAnswer(body) {
+  const nums = String(body).match(/\d+(?:[.,]\d+)?/g) || [];
+  return nums.length ? normNum(nums[nums.length - 1]) : null;
+}
+function maskLast(text, token) {
+  if (!token) return { text, masked: false };
+  const re = new RegExp('(?<![\\d.,])' + escRe(token) + '(?![\\d.,])', 'g');
+  let last = -1, m;
+  while ((m = re.exec(text)) !== null) last = m.index;
+  if (last < 0) return { text, masked: false };
+  return { text: text.slice(0, last) + '؟' + text.slice(last + token.length), masked: true };
+}
+/* ---- speech ---- */
+let AR_VOICE = null, VOICES_READY = false;
+function pickVoice() {
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  AR_VOICE = vs.find(v => /^ar/i.test(v.lang)) || null;
+  VOICES_READY = true;
+  return AR_VOICE;
+}
+if (window.speechSynthesis) {
+  pickVoice();
+  speechSynthesis.onvoiceschanged = () => { pickVoice(); if (typeof paintQuestion === 'function' && CUR) paintQuestion(); };
+}
+function speakLines(lines, stepEl) {
+  if (!window.speechSynthesis || !AR_VOICE) return;
+  speechSynthesis.cancel();
+  lines.forEach((ln, i) => {
+    const u = new SpeechSynthesisUtterance(ln);
+    u.voice = AR_VOICE; u.lang = AR_VOICE.lang; u.rate = 0.95;
+    u.onstart = () => {
+      stepEl.querySelectorAll('[data-line]').forEach(e => e.classList.remove('speaking'));
+      const el = stepEl.querySelector('[data-line="' + i + '"]');
+      if (el) el.classList.add('speaking');
+    };
+    u.onend = () => { if (i === lines.length - 1) stepEl.querySelectorAll('[data-line]').forEach(e => e.classList.remove('speaking')); };
+    speechSynthesis.speak(u);
+  });
+}
+
+function lineItems(line) {
+  return mergeRuns(groupRuns(line)).map(r => ({ t: r.t, v: r.v.trim() })).filter(x => x.v);
+}
+/* board blocks: Arabic lines and formula blocks, in order, no script mixing */
+function boardBlocks(body) {
+  const out = [];
+  String(body).split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+    let cur = '';
+    const flush = () => {
+      const t = cur.replace(/^[،,؛;:\s]+/, '').replace(/\s*[،,]\s*$/, '').trim();
+      if (t) out.push({ k: 'ar', v: t });
+      cur = '';
+    };
+    lineItems(line).forEach(r => {
+      if (r.t === 'a') { cur += (cur ? ' ' : '') + r.v; return; }
+      const isF = /=/.test(r.v) || (/[A-Za-z]/.test(r.v) && r.v.length > 4);
+      if (isF) { flush(); out.push({ k: 'f', v: r.v.replace(/^[=:]\s*/, '') }); }
+      else cur += (cur ? ' ' : '') + r.v;
+    });
+    flush();
+  });
+  return out.filter(b => b.v);
+}
