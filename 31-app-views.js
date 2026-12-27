@@ -44,12 +44,21 @@ function renderHome() {
 }
 function filterTopic(name) { S.topic = name; S.diff = 'all'; save(); go('#/list'); }
 
-/* ---------- list ---------- */
+/* ---------- map of stations + plain list ---------- */
+function nodeClass(id) {
+  const s = st(id);
+  if (s === 'understood') return 'n-ok';
+  if (s === 'solved') return 'n-solved';
+  if (s === 'review') return 'n-rev';
+  if (s === 'learning' || (S.step[id] || 0) > 0) return 'n-run';
+  return 'n-new';
+}
 function renderList() {
   const topics = topicCounts();
   const diffOpts = [['all', 'كل المستويات'], ['easy', 'سهل'], ['medium', 'متوسط'], ['hard', 'صعب']];
-  const stOpts = [['all', 'كل الحالات'], ...STATUS.map(s => [s.k, s.label])];
-  let items = QUESTIONS.filter(q => (S.topic === 'all' || q.topic === S.topic) && (S.diff === 'all' || q.difficulty === S.diff));
+  const inFilter = q => (S.topic === 'all' || q.topic === S.topic) && (S.diff === 'all' || q.difficulty === S.diff);
+  const items = QUESTIONS.filter(inFilter);
+  const mode = S.viewMode || 'map';
   app.innerHTML = `
   <div class="card filters">
     <div class="frow"><span class="fname">الموضوع</span>
@@ -58,10 +67,28 @@ function renderList() {
     </div>
     <div class="frow"><span class="fname">الصعوبة</span>
       ${diffOpts.map(([k, l]) => `<button class="chip ${S.diff === k ? 'on' : ''}" onclick="setF('diff','${k}')">${l}</button>`).join('')}
+      <button class="chip viewtoggle" onclick="setF('viewMode','${mode === 'map' ? 'list' : 'map'}')">${mode === 'map' ? 'قائمة' : 'خريطة'}</button>
     </div>
   </div>
-  <div class="section-title"><h2>${items.length} سؤال</h2><span>كل سؤال برقمه — الحل ما يظهرش غير لما تفتحه</span></div>
-  <div class="card" id="qlist">
+  ${mode === 'map' ? `
+  <div class="route">
+    ${topics.map(t => {
+      const ids = t.ids.filter(id => items.some(q => q.id === id));
+      if (!ids.length) return '';
+      return `<section class="station">
+        <div class="shead"><span class="sdot"></span><h3>${esc(t.name)}</h3><span class="sm">${t.done}/${t.n}</span></div>
+        <div class="nodes">${ids.map(id => `<button class="node ${nodeClass(id)}" onclick="go('#/q/${id}')" title="سؤال ${id}">${id}</button>`).join('')}</div>
+      </section>`;
+    }).join('')}
+  </div>
+  <div class="legend">
+    <span><i class="lg n-new"></i>ما بدأتش</span>
+    <span><i class="lg n-run"></i>قيد التعلم</span>
+    <span><i class="lg n-rev"></i>يحتاج مراجعة</span>
+    <span><i class="lg n-ok"></i>تم فهمه</span>
+    <span><i class="lg n-solved"></i>حُلّ بنفسي</span>
+  </div>` : `
+  <div class="card">
     ${items.length ? items.map(q => {
       const s = st(q.id);
       const cls = s === 'understood' || s === 'solved' ? 'done' : (s === 'review' ? 'rev' : '');
@@ -70,15 +97,11 @@ function renderList() {
         <span class="num ${cls}">${q.id}</span>
         <span>
           <span class="qt">${esc(q.question)}</span>
-          <span class="qm">
-            <span class="badge topic">${esc(q.topic)}</span>
-            <span class="badge ${q.difficulty}">${DIFF[q.difficulty] || q.difficulty}</span>
-            ${prog ? `<span class="small muted">${prog}</span>` : ''}
-          </span>
+          <span class="qm"><span class="badge">${esc(q.topic)}</span><span class="badge ${q.difficulty}">${DIFF[q.difficulty] || q.difficulty}</span>${prog ? `<span class="small muted">${prog}</span>` : ''}</span>
         </span>
         <span class="right"><span class="badge st-${s}">${STATUS_LABEL[s]}</span></span>
       </button>`;
     }).join('') : `<div class="empty">مفيش أسئلة بالفلتر ده.</div>`}
-  </div>`;
+  </div>`}`;
 }
 function setF(k, v) { S[k] = v; save(); render(); }
