@@ -139,7 +139,7 @@ nav.tabs button:hover{color:var(--accent)}
 .qhead{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
 .qhead .n{font-weight:800; font-size:15px}
 .qgrid{display:grid; grid-template-columns:1fr 300px; gap:16px; align-items:start}
-.qtext{scroll-margin-top:130px; font-size:17px; line-height:1.85; font-weight:600; padding:18px; border-radius:var(--radius); background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow)}
+.qtext{scroll-margin-top:90px; font-size:17px; line-height:1.85; font-weight:600; padding:18px; border-radius:var(--radius); background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow)}
 .qtext .src{display:block; margin-top:10px; font-size:11.5px; color:var(--muted); font-weight:500}
 .options{list-style:none; padding:0; margin:12px 0 0; display:grid; gap:7px}
 .options li{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:10px 13px; font-size:14.5px}
@@ -154,16 +154,16 @@ html[dir="rtl"] .lawpin{border-left:1px solid var(--line); border-right:3px soli
 .lawpin details ul{margin:6px 0 0; padding-inline-start:16px; font-size:12px; color:var(--ink-2)}
 
 .steps{margin-top:14px; display:grid; gap:10px}
-.step{scroll-margin-top:130px; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:var(--shadow); animation:pop .22s ease}
+.step{scroll-margin-top:90px; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:var(--shadow); animation:pop .22s ease}
 @keyframes pop{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
 .step h5{margin:0 0 8px; font-size:13.5px; color:var(--accent-ink); display:flex; gap:8px; align-items:center; flex-wrap:wrap}
 .fixbadge{font-size:10.5px; font-weight:700; background:var(--amber-soft); color:var(--amber); border-radius:999px; padding:2px 8px}
 .fixnote{margin-top:9px; font-size:12px; line-height:1.7; color:var(--amber); background:var(--amber-soft); border-radius:9px; padding:7px 10px}
 .fixnote b{color:var(--amber)}
 .step h5 i{font-style:normal; width:22px; height:22px; border-radius:7px; background:var(--accent-soft); color:var(--accent-ink); display:grid; place-items:center; font-size:11.5px; font-weight:800; flex:none}
-.step .body{font-size:14.8px; line-height:1.9; color:var(--ink)}
-.step .body p.law{font-family:var(--mono)}
-.step .body p{margin:0 0 6px; direction:ltr; text-align:left; unicode-bidi:isolate; font-family:var(--mono); font-size:.88em; line-height:1.95; white-space:pre-wrap; overflow-wrap:anywhere}
+.step .body{font-size:14.8px; line-height:1.9; color:var(--ink); letter-spacing:0; word-spacing:normal}
+.step .body p.law{background:var(--blue-soft); border-radius:8px; padding:6px 9px}
+.step .body p{margin:0 0 6px; direction:ltr; text-align:left; unicode-bidi:isolate; font-size:.95em; line-height:1.95; white-space:normal; overflow-wrap:break-word; word-break:normal; letter-spacing:0; font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif; font-variant-numeric:tabular-nums}
 .step .body p:last-child{margin-bottom:0}
 .step .body p.law{background:var(--blue-soft); border-radius:8px; padding:6px 9px}
 .explain{background:var(--amber-soft); border:1px solid color-mix(in srgb, var(--amber) 25%, transparent); border-radius:12px; padding:12px 14px; margin-top:8px; font-size:14px}
@@ -210,6 +210,7 @@ html[dir="rtl"] .lawpin{border-left:1px solid var(--line); border-right:3px soli
 .game-top .round{font-size:13px; color:var(--muted)}
 .game-top .score{font-size:13px; font-weight:700; color:var(--accent-ink); background:var(--accent-soft); padding:5px 12px; border-radius:999px}
 .game-q{font-size:14px; color:var(--muted); margin-bottom:8px}
+.game-name{font-size:13px; color:var(--ink-2); font-weight:700; text-align:right; margin-bottom:6px}
 .game-formula{font-family:var(--mono); direction:ltr; unicode-bidi:isolate; font-size:15px; background:var(--paper-2); border:1px solid var(--line); border-radius:12px; padding:14px; text-align:center; line-height:1.8; overflow-x:auto; white-space:pre-wrap; word-break:break-word}
 .game-opts{display:grid; gap:8px; margin-top:14px}
 .game-opts button{text-align:right; border:1px solid var(--line); background:var(--paper); border-radius:12px; padding:12px 14px; font-size:14.5px; font-weight:600; transition:.15s}
@@ -232,8 +233,8 @@ footer.foot{margin-top:34px; text-align:center; font-size:11.5px; color:var(--mu
 
 @media (max-width:860px){
   .qgrid{display:flex; flex-direction:column; align-items:stretch; gap:12px}
-  .aside{order:-1; position:sticky; top:56px; z-index:20; display:block}
-  .aside{background:var(--bg); padding-bottom:6px; border-radius:0 0 14px 14px}
+  .aside{order:-1; position:static; display:block}
+  .aside{background:transparent; padding:0; border-radius:0}
   .lawbar{display:flex; align-items:center; gap:8px; width:100%; text-align:right; background:var(--paper); border:1px solid var(--line); border-right:3px solid var(--accent); border-radius:12px; padding:8px 11px; box-shadow:var(--shadow); overflow:hidden}
   .lawbar .lbn{font-size:11.5px; color:var(--accent-ink); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1 1 auto}
   .lawbar .lbf{display:none}
@@ -2579,7 +2580,7 @@ const rnd = n => Math.floor(Math.random() * n);
 const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 
 function startGame() {
-  const laws = (window.LAWS || []).filter(l => l.formula && l.name);
+  const laws = (window.LAWS || []).filter(l => l.formula && l.name && !/[\u0600-\u06FF]/.test(l.formula));
   const picked = shuffle(laws).slice(0, 5);
   const items = picked.map((law, i) => {
     const mode = i % 2 === 0 ? 'name' : 'blank';
@@ -2645,7 +2646,7 @@ function renderGame() {
       <span class="score">النقط: ${G.score}</span>
     </div>
     <div class="game-q">${esc(it.prompt)}</div>
-    ${it.mode === 'blank' ? `<div class="small muted" style="margin-bottom:8px">${esc(it.law.name)}</div>` : ''}
+    <div class="game-name">${esc(it.law.name)}</div>
     <div class="game-formula">${esc(it.formula)}</div>
     <div class="game-opts">
       ${it.options.map((o, k) => {
