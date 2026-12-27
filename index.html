@@ -6,275 +6,232 @@
 <meta name="theme-color" content="#0f766e">
 <title>الإحصاء التطبيقي — مراجعة الـ50 سؤال</title>
 <style>
+@charset "utf-8";
 :root{
-  --bg:#f4f6f8; --paper:#ffffff; --paper-2:#fbfcfd; --ink:#15212b; --ink-2:#3c4a56;
-  --muted:#6d7b88; --line:#e3e8ed; --line-2:#eef2f5;
-  --accent:#0f766e; --accent-ink:#0b5c56; --accent-soft:#e6f3f1;
-  --amber:#b45309; --amber-soft:#fdf3e4; --blue:#1d4ed8; --blue-soft:#e9eefc;
-  --green:#15803d; --green-soft:#e7f5ec; --rose:#b91c1c; --rose-soft:#fdeaea;
-  --shadow:0 1px 2px rgba(18,32,45,.05), 0 8px 24px -12px rgba(18,32,45,.18);
-  --radius:18px; --radius-sm:12px;
-  --font:"Segoe UI", "Noto Naskh Arabic", "Noto Kufi Arabic", "Droid Arabic Naskh", Tahoma, system-ui, -apple-system, sans-serif;
-  --mono:"SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --page:#faf7f2; --card:#ffffff; --card-2:#fdfbf7; --ink:#1b1a18; --ink-2:#4a4640;
+  --muted:#7c766c; --line:#ece5da; --line-2:#f4efe7;
+  --accent:#0f6a5c; --accent-ink:#0b5147; --accent-soft:#eaf3f0;
+  --warm:#b07a3c; --warm-soft:#f7efe3; --ok:#2f7a4f; --ok-soft:#eaf4ee; --bad:#a4462f; --bad-soft:#f8ece8;
+  --shadow:0 1px 2px rgba(27,26,24,.04), 0 14px 30px -22px rgba(27,26,24,.35);
+  --r:20px; --r-sm:13px;
+  --font:"Segoe UI","Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0e1418; --paper:#151d23; --paper-2:#1a242b; --ink:#e9eef2; --ink-2:#c3ced7;
-    --muted:#93a2ae; --line:#243038; --line-2:#1e2930;
-    --accent:#2dd4bf; --accent-ink:#7fe9dc; --accent-soft:#12312e;
-    --amber:#fbbf24; --amber-soft:#2e2413; --blue:#93b4ff; --blue-soft:#1b2540;
-    --green:#4ade80; --green-soft:#12291b; --rose:#f87171; --rose-soft:#33191a;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+    --page:#131211; --card:#1b1a18; --card-2:#211f1d; --ink:#f2eee8; --ink-2:#cfc8bd;
+    --muted:#9a938a; --line:#2a2724; --line-2:#221f1d;
+    --accent:#5ecbb6; --accent-ink:#8fe0d1; --accent-soft:#17302c;
+    --warm:#e0b072; --warm-soft:#2b2318; --ok:#7fd3a2; --ok-soft:#16281d; --bad:#e79a83; --bad-soft:#2d1d18;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 16px 34px -24px rgba(0,0,0,.9);
   }
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{
-  background:var(--bg); color:var(--ink); font-family:var(--font);
-  font-size:16px; line-height:1.75; -webkit-text-size-adjust:100%;
-}
+body{background:var(--page); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.85;
+  -webkit-text-size-adjust:100%; letter-spacing:0; word-spacing:normal}
 a{color:var(--accent); text-decoration:none}
-button{font-family:inherit; font-size:inherit; cursor:pointer}
-h1,h2,h3{margin:0; font-weight:700; line-height:1.4}
+button{font-family:inherit; font-size:inherit; cursor:pointer; letter-spacing:0}
+h1,h2,h3,h4{margin:0; font-weight:700; line-height:1.45}
 p{margin:0}
-.wrap{max-width:1080px; margin:0 auto; padding:0 16px 96px}
-.mono{direction:ltr; unicode-bidi:isolate; font-family:var(--mono); font-size:.94em; letter-spacing:0}
+.wrap{max-width:940px; margin:0 auto; padding:0 18px 120px}
 .hidden{display:none !important}
-
-/* ---------- header ---------- */
-header.top{
-  position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--line);
-}
-.top-in{max-width:1080px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:14px}
-.brand{display:flex; align-items:center; gap:10px; min-width:0}
-.brand .dot{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,var(--accent),#0e7490);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;flex:none}
-.brand b{font-size:15.5px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.brand span{font-size:11.5px; color:var(--muted); display:block; margin-top:-4px}
-nav.tabs{display:flex; gap:4px; margin-inline-start:auto; overflow-x:auto; scrollbar-width:none}
-nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs button{
-  border:1px solid transparent; background:transparent; color:var(--ink-2);
-  padding:7px 12px; border-radius:999px; white-space:nowrap; font-size:13.5px; font-weight:600;
-}
-nav.tabs button.on{background:var(--paper); border-color:var(--line); color:var(--accent-ink); box-shadow:var(--shadow)}
-nav.tabs button:hover{color:var(--accent)}
-
-/* ---------- generic cards ---------- */
-.card{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
-.pad{padding:18px}
-.section-title{display:flex; align-items:baseline; gap:8px; margin:26px 0 12px}
-.section-title h2{font-size:17px}
-.section-title span{font-size:12.5px; color:var(--muted)}
-.btn{
-  border:1px solid var(--line); background:var(--paper); color:var(--ink);
-  padding:10px 16px; border-radius:12px; font-weight:600; font-size:14.5px;
-  display:inline-flex; align-items:center; gap:7px; transition:.15s transform,.15s background,.15s border-color;
-}
-.btn:hover{border-color:var(--accent); color:var(--accent-ink)}
-.btn:active{transform:translateY(1px)}
-.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
-.btn.primary:hover{background:var(--accent-ink); color:#fff}
-.btn.ghost{background:transparent}
-.btn.soft{background:var(--accent-soft); border-color:transparent; color:var(--accent-ink)}
-.btn:disabled{opacity:.45; cursor:not-allowed}
-.chip{
-  border:1px solid var(--line); background:var(--paper); color:var(--ink-2);
-  border-radius:999px; padding:6px 12px; font-size:13px; font-weight:600;
-}
-.chip.on{background:var(--accent); border-color:var(--accent); color:#fff}
-.badge{font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; border:1px solid transparent; white-space:nowrap}
-.badge.easy{background:var(--green-soft); color:var(--green)}
-.badge.medium{background:var(--amber-soft); color:var(--amber)}
-.badge.hard{background:var(--rose-soft); color:var(--rose)}
-.badge.topic{background:var(--line-2); color:var(--ink-2)}
-.badge.st-new{background:var(--line-2); color:var(--muted)}
-.badge.st-learning{background:var(--blue-soft); color:var(--blue)}
-.badge.st-understood{background:var(--green-soft); color:var(--green)}
-.badge.st-review{background:var(--amber-soft); color:var(--amber)}
-.badge.st-solved{background:var(--accent-soft); color:var(--accent-ink)}
 .muted{color:var(--muted)}
 .small{font-size:13px}
-/* ---------- dashboard ---------- */
-.hero{padding:22px}
-.hero h1{font-size:22px; margin-bottom:4px}
-.hero p{color:var(--muted); font-size:13.5px}
-.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px}
-.stat{background:var(--paper-2); border:1px solid var(--line-2); border-radius:14px; padding:12px 14px}
-.stat b{display:block; font-size:24px; line-height:1.25; font-variant-numeric:tabular-nums}
-.stat span{font-size:12px; color:var(--muted)}
-.stat.a b{color:var(--accent-ink)} .stat.b b{color:var(--green)} .stat.c b{color:var(--amber)} .stat.d b{color:var(--ink)}
-.progress-row{margin-top:16px}
-.bar{height:10px; border-radius:999px; background:var(--line-2); overflow:hidden}
-.bar i{display:block; height:100%; background:linear-gradient(90deg,var(--accent),#22b8a6); border-radius:999px; transition:width .5s ease}
-.progress-row .lbl{display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); margin-bottom:6px}
-.actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
-.topic-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px}
-.topic-card{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:12px 14px; text-align:right; width:100%; display:block}
-.topic-card:hover{border-color:var(--accent)}
-.topic-card .t1{display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:700; font-size:14px}
-.topic-card .t1 em{font-style:normal; font-size:12px; color:var(--muted); font-weight:600}
-.topic-card .mini{height:5px; border-radius:999px; background:var(--line-2); margin-top:9px; overflow:hidden}
-.topic-card .mini i{display:block; height:100%; background:var(--accent); border-radius:999px}
+
+header.top{position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--page) 92%, transparent);
+  backdrop-filter:saturate(1.2) blur(12px); border-bottom:1px solid var(--line-2)}
+.top-in{max-width:940px; margin:0 auto; padding:14px 18px; display:flex; align-items:center; gap:18px}
+.brand{font-size:15px; font-weight:700; white-space:nowrap}
+.brand span{display:block; font-size:11.5px; font-weight:500; color:var(--muted); margin-top:-3px}
+nav.tabs{display:flex; gap:2px; margin-inline-start:auto; overflow-x:auto; scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:0; background:transparent; color:var(--ink-2); padding:7px 13px; border-radius:999px;
+  white-space:nowrap; font-size:13.5px; font-weight:600}
+nav.tabs button.on{background:var(--accent-soft); color:var(--accent-ink)}
+nav.tabs button:hover{color:var(--accent)}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.pad{padding:22px}
+.section-title{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:34px 0 14px}
+.section-title h2{font-size:16px}
+.section-title span{font-size:12.5px; color:var(--muted)}
+.btn{border:1px solid var(--line); background:var(--card); color:var(--ink); padding:11px 18px; border-radius:12px;
+  font-weight:600; font-size:14.5px; display:inline-flex; align-items:center; justify-content:center; gap:7px; transition:.15s}
+.btn:hover{border-color:var(--accent); color:var(--accent-ink)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{background:var(--accent-ink); color:#fff}
+.btn.ghost{background:transparent; border-color:transparent; color:var(--muted)}
+.btn.soft{background:var(--accent-soft); border-color:transparent; color:var(--accent-ink)}
+.btn:disabled{opacity:.4; cursor:not-allowed}
+.chip{border:1px solid var(--line); background:var(--card); color:var(--ink-2); border-radius:999px; padding:6px 13px; font-size:13px; font-weight:600}
+.chip.on{background:var(--accent); border-color:var(--accent); color:#fff}
+.badge{font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:999px; background:var(--line-2); color:var(--ink-2); white-space:nowrap}
+.badge.easy{background:var(--ok-soft); color:var(--ok)}
+.badge.medium{background:var(--warm-soft); color:var(--warm)}
+.badge.hard{background:var(--bad-soft); color:var(--bad)}
+.badge.st-new{background:var(--line-2); color:var(--muted)}
+.badge.st-learning{background:var(--accent-soft); color:var(--accent-ink)}
+.badge.st-understood,.badge.st-solved{background:var(--ok-soft); color:var(--ok)}
+.badge.st-review{background:var(--warm-soft); color:var(--warm)}
+/* ---------- home ---------- */
+.hero{padding:26px}
+.hero h1{font-size:19px; font-weight:600; color:var(--ink-2)}
+.ring-wrap{display:flex; align-items:center; gap:26px; margin-top:18px; flex-wrap:wrap}
+.ring{position:relative; width:132px; height:132px; flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute; inset:0; display:grid; place-content:center; text-align:center}
+.ring .num b{font-size:30px; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums}
+.ring .num span{font-size:11.5px; color:var(--muted)}
+.figures{display:grid; gap:10px; flex:1 1 220px}
+.fig{display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--line-2)}
+.fig:last-child{border-bottom:0}
+.fig span{font-size:13.5px; color:var(--muted)}
+.fig b{font-size:17px; font-variant-numeric:tabular-nums}
+.actions{display:flex; flex-wrap:wrap; gap:9px; margin-top:20px}
+.topic-row{display:flex; align-items:center; gap:14px; padding:15px 18px; border-bottom:1px solid var(--line-2); width:100%;
+  background:none; border-inline:0; border-top:0; text-align:right}
+.topic-row:last-child{border-bottom:0}
+.topic-row:hover{background:var(--card-2)}
+.topic-row .tn{flex:1 1 auto; font-weight:600; font-size:14.5px}
+.topic-row .tm{font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+.topic-row .tbar{width:74px; height:4px; border-radius:999px; background:var(--line-2); overflow:hidden; flex:none}
+.topic-row .tbar i{display:block; height:100%; background:var(--accent); border-radius:999px}
 
 /* ---------- list ---------- */
-.filters{display:flex; flex-direction:column; gap:10px; padding:14px; margin-bottom:14px}
-.frow{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
-.frow .fname{font-size:12px; color:var(--muted); min-width:52px}
-.qrow{
-  display:grid; grid-template-columns:44px 1fr auto; gap:12px; align-items:center;
-  padding:13px 14px; border-bottom:1px solid var(--line-2); width:100%; text-align:right; background:none; border-inline:0; border-top:0;
-}
+.filters{display:flex; flex-direction:column; gap:11px; padding:16px 18px; margin-bottom:16px}
+.frow{display:flex; gap:7px; flex-wrap:wrap; align-items:center}
+.frow .fname{font-size:12px; color:var(--muted); min-width:54px}
+.qrow{display:grid; grid-template-columns:40px 1fr auto; gap:14px; align-items:center; padding:15px 18px;
+  border-bottom:1px solid var(--line-2); width:100%; text-align:right; background:none; border-inline:0; border-top:0}
 .qrow:last-child{border-bottom:0}
-.qrow:hover{background:var(--paper-2)}
-.qrow .num{width:38px; height:38px; border-radius:11px; background:var(--line-2); color:var(--ink-2); display:grid; place-items:center; font-weight:700; font-size:14px; font-variant-numeric:tabular-nums}
-.qrow .num.done{background:var(--green-soft); color:var(--green)}
-.qrow .num.rev{background:var(--amber-soft); color:var(--amber)}
-.qrow .qt{font-size:14.5px; font-weight:600; line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-.qrow .qm{display:flex; gap:6px; flex-wrap:wrap; margin-top:5px; align-items:center}
-.qrow .right{display:flex; flex-direction:column; align-items:flex-end; gap:5px}
-.empty{padding:36px 18px; text-align:center; color:var(--muted); font-size:14px}
+.qrow:hover{background:var(--card-2)}
+.qrow .num{width:34px; height:34px; border-radius:10px; background:var(--line-2); color:var(--ink-2);
+  display:grid; place-items:center; font-weight:700; font-size:13.5px; font-variant-numeric:tabular-nums}
+.qrow .num.done{background:var(--ok-soft); color:var(--ok)}
+.qrow .num.rev{background:var(--warm-soft); color:var(--warm)}
+.qrow .qt{font-size:14.5px; font-weight:600; line-height:1.6; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.qrow .qm{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; align-items:center}
+.empty{padding:40px 18px; text-align:center; color:var(--muted); font-size:14px}
 
-/* ---------- question / tutor ---------- */
-.qhead{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
-.qhead .n{font-weight:800; font-size:15px}
-.qgrid{display:grid; grid-template-columns:1fr 300px; gap:16px; align-items:start}
-.qtext{scroll-margin-top:90px; font-size:17px; line-height:1.85; font-weight:600; padding:18px; border-radius:var(--radius); background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow)}
-.qtext .src{display:block; margin-top:10px; font-size:11.5px; color:var(--muted); font-weight:500}
-.options{list-style:none; padding:0; margin:12px 0 0; display:grid; gap:7px}
-.options li{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:10px 13px; font-size:14.5px}
-.aside{position:sticky; top:74px; display:grid; gap:10px}
-.lawbar{display:none}
-.lawpin{background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:14px; padding:12px 13px; box-shadow:var(--shadow)}
-html[dir="rtl"] .lawpin{border-left:1px solid var(--line); border-right:3px solid var(--accent)}
-.lawpin h4{margin:0 0 6px; font-size:12.5px; color:var(--accent-ink); font-weight:700; display:flex; align-items:center; gap:6px}
-.lawpin .f{font-family:var(--mono); direction:ltr; unicode-bidi:isolate; font-size:12.5px; line-height:1.6; color:var(--ink); background:var(--paper-2); border:1px solid var(--line-2); border-radius:9px; padding:8px 9px; overflow-x:auto; white-space:pre-wrap; word-break:break-word}
-.lawpin .w{font-size:12px; color:var(--muted); margin-top:6px}
-.lawpin details summary{cursor:pointer; font-size:11.5px; color:var(--muted); margin-top:6px}
-.lawpin details ul{margin:6px 0 0; padding-inline-start:16px; font-size:12px; color:var(--ink-2)}
-
-.steps{margin-top:14px; display:grid; gap:10px}
-.step{scroll-margin-top:90px; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:var(--shadow); animation:pop .22s ease}
-@keyframes pop{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
-.step h5{margin:0 0 8px; font-size:13.5px; color:var(--accent-ink); display:flex; gap:8px; align-items:center; flex-wrap:wrap}
-.fixbadge{font-size:10.5px; font-weight:700; background:var(--amber-soft); color:var(--amber); border-radius:999px; padding:2px 8px}
-.fixnote{margin-top:9px; font-size:12px; line-height:1.7; color:var(--amber); background:var(--amber-soft); border-radius:9px; padding:7px 10px}
-.fixnote b{color:var(--amber)}
-.step h5 i{font-style:normal; width:22px; height:22px; border-radius:7px; background:var(--accent-soft); color:var(--accent-ink); display:grid; place-items:center; font-size:11.5px; font-weight:800; flex:none}
-.step .body{font-size:14.8px; line-height:1.9; color:var(--ink); letter-spacing:0; word-spacing:normal}
-.step .body p.law{background:var(--blue-soft); border-radius:8px; padding:6px 9px}
-.step .body p{margin:0 0 6px; direction:ltr; text-align:left; unicode-bidi:isolate; font-size:.95em; line-height:1.95; white-space:normal; overflow-wrap:break-word; word-break:normal; letter-spacing:0; font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif; font-variant-numeric:tabular-nums}
-.step .body p:last-child{margin-bottom:0}
-.step .body p.law{background:var(--blue-soft); border-radius:8px; padding:6px 9px}
-.explain{background:var(--amber-soft); border:1px solid color-mix(in srgb, var(--amber) 25%, transparent); border-radius:12px; padding:12px 14px; margin-top:8px; font-size:14px}
-.explain h6{margin:0 0 6px; font-size:12.5px; color:var(--amber)}
-.explain ul{margin:0; padding-inline-start:16px}
-.explain li{margin-bottom:5px}
-.explain .note{font-size:11.5px; color:var(--muted); margin-top:8px}
-.hint{background:var(--blue-soft); border:1px solid color-mix(in srgb, var(--blue) 22%, transparent); border-radius:12px; padding:12px 14px; margin-top:8px; font-size:14px}
-.hint h6{margin:0 0 6px; font-size:12.5px; color:var(--blue)}
-.controls{position:sticky; bottom:0; z-index:30; margin-top:16px; padding:10px; display:flex; gap:8px; flex-wrap:wrap;
-  background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(10px); border-top:1px solid var(--line); border-radius:14px}
-.controls .btn{flex:1 1 auto; justify-content:center; min-width:110px}
-.answer-card{margin-top:14px; border-radius:14px; padding:16px; background:var(--green-soft); border:1px solid color-mix(in srgb, var(--green) 28%, transparent)}
-.answer-card b{display:block; font-size:12.5px; color:var(--green); margin-bottom:4px}
-.answer-card .val{font-size:19px; font-weight:800; color:var(--ink)}
-.status-row{margin-top:12px}
-.status-row .lab{font-size:12.5px; color:var(--muted); margin-bottom:7px}
-.status-btns{display:flex; flex-wrap:wrap; gap:7px}
-.status-btns button{border:1px solid var(--line); background:var(--paper); border-radius:11px; padding:9px 13px; font-size:13.5px; font-weight:600; color:var(--ink-2)}
+/* ---------- question ---------- */
+.qhead{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin-bottom:16px}
+.qhead .n{font-weight:700; font-size:14px; color:var(--ink-2)}
+.qtext{padding:24px; border-radius:var(--r); background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);
+  font-size:17.5px; line-height:1.95; font-weight:600}
+.qtext .src{display:block; margin-top:14px; font-size:11.5px; font-weight:500; color:var(--muted)}
+.qtext .inline-n{direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums}
+.options{list-style:none; padding:0; margin:14px 0 0; display:grid; gap:8px}
+.options li{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 15px; font-size:14.5px}
+.lawpin{margin-top:14px; background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius:var(--r-sm); padding:13px 15px}
+.lawpin h4{font-size:11.5px; color:var(--accent-ink); font-weight:700; margin-bottom:6px}
+.lawpin .nm{font-size:13.5px; font-weight:600; margin-bottom:7px}
+.lawpin details summary{font-size:11.5px; color:var(--accent-ink); cursor:pointer; margin-top:7px}
+.lawpin ul{margin:6px 0 0; padding-inline-start:16px; font-size:12px; color:var(--ink-2)}
+.steps{margin-top:18px; display:grid; gap:12px}
+.step{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:20px 22px; box-shadow:var(--shadow)}
+.step.current{border-color:color-mix(in srgb, var(--accent) 30%, var(--line))}
+.step h5{margin:0 0 12px; font-size:13.5px; color:var(--ink); display:flex; gap:9px; align-items:center; flex-wrap:wrap; font-weight:700}
+.step h5 i{font-style:normal; width:24px; height:24px; border-radius:8px; background:var(--accent-soft); color:var(--accent-ink);
+  display:grid; place-items:center; font-size:12px; font-weight:700; flex:none}
+.fixbadge{font-size:10.5px; font-weight:600; background:var(--warm-soft); color:var(--warm); border-radius:999px; padding:2px 9px}
+.step .ar{font-size:15.5px; line-height:1.9; color:var(--ink); margin:0 0 7px}
+.step .ar:last-child{margin-bottom:0}
+.step .ar .inline-n{direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums}
+.fblock{font-family:var(--mono); direction:ltr; unicode-bidi:isolate; text-align:left; background:var(--card-2);
+  border:1px solid var(--line-2); border-radius:11px; padding:10px 13px; margin:0 0 7px; font-size:13px; line-height:1.8;
+  white-space:pre-wrap; word-break:break-word; overflow-wrap:break-word; letter-spacing:0; color:var(--ink)}
+.fblock:last-child{margin-bottom:0}
+.fixnote{margin-top:12px; font-size:12.5px; line-height:1.8; color:var(--warm); background:var(--warm-soft); border-radius:11px; padding:10px 13px}
+.hint,.explain{margin-top:14px; border-radius:var(--r-sm); padding:14px 16px; font-size:14px; line-height:1.9}
+.hint{background:var(--accent-soft); color:var(--ink)}
+.explain{background:var(--warm-soft); color:var(--ink)}
+.hint h6,.explain h6{margin:0 0 8px; font-size:12px; color:var(--accent-ink)}
+.explain h6{color:var(--warm)}
+.hint .ar,.explain .ar{margin:0 0 8px}
+.controls{position:sticky; bottom:0; z-index:30; margin-top:18px; padding:12px; display:flex; gap:9px; flex-wrap:wrap;
+  background:color-mix(in srgb, var(--page) 94%, transparent); backdrop-filter:blur(12px); border-top:1px solid var(--line); border-radius:14px}
+.controls .btn{flex:1 1 auto; min-width:104px}
+.answer-card{margin-top:16px; border-radius:var(--r); padding:20px 22px; background:var(--ok-soft); border:1px solid color-mix(in srgb, var(--ok) 22%, transparent)}
+.answer-card b{display:block; font-size:11.5px; color:var(--ok); margin-bottom:5px; font-weight:700}
+.answer-card .val{font-size:22px; font-weight:700}
+.status-row{margin-top:16px}
+.status-row .lab{font-size:12.5px; color:var(--muted); margin-bottom:9px}
+.status-btns{display:flex; flex-wrap:wrap; gap:8px}
+.status-btns button{border:1px solid var(--line); background:var(--card); border-radius:11px; padding:9px 14px; font-size:13.5px; font-weight:600; color:var(--ink-2)}
 .status-btns button.on{border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink)}
-.stepcount{font-size:12px; color:var(--muted); display:flex; align-items:center; gap:8px; margin-top:14px}
-.stepcount .dots{display:flex; gap:4px}
-.stepcount .dots i{width:7px; height:7px; border-radius:50%; background:var(--line); display:block}
+.stepcount{font-size:12px; color:var(--muted); display:flex; align-items:center; gap:9px; margin-top:16px}
+.stepcount .dots{display:flex; gap:5px}
+.stepcount .dots i{width:6px; height:6px; border-radius:50%; background:var(--line); display:block}
 .stepcount .dots i.on{background:var(--accent)}
 
 /* ---------- laws ---------- */
-.law-topic{margin-top:22px}
-.law-topic h3{font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px}
-.law-topic h3 em{font-style:normal; font-size:11.5px; color:var(--muted); font-weight:600}
-.law{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:9px; box-shadow:var(--shadow)}
-.law .nm{font-weight:700; font-size:14.5px; margin-bottom:7px}
-.law .f{font-family:var(--mono); direction:ltr; unicode-bidi:isolate; background:var(--paper-2); border:1px solid var(--line-2); border-radius:10px; padding:9px 11px; font-size:13px; line-height:1.65; overflow-x:auto; white-space:pre-wrap; word-break:break-word}
-.law .sym{margin-top:9px; font-size:13px; color:var(--ink-2)}
-.law .sym dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:2px 10px}
+.law-topic{margin-top:30px}
+.law-topic h3{font-size:14px; margin-bottom:12px; display:flex; align-items:baseline; gap:9px; color:var(--ink-2)}
+.law-topic h3 em{font-style:normal; font-size:11.5px; color:var(--muted); font-weight:500}
+.law{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px 20px; margin-bottom:12px; box-shadow:var(--shadow)}
+.law .nm{font-weight:700; font-size:15px; margin-bottom:10px}
+.law .sym{margin-top:12px; font-size:13px; color:var(--ink-2)}
+.law .sym dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:4px 14px}
 .law .sym dt{font-family:var(--mono); direction:ltr; font-size:12px; color:var(--accent-ink); font-weight:700}
 .law .sym dd{margin:0; font-size:12.5px}
-.law .when{margin-top:8px; font-size:12.5px; color:var(--muted)}
-.law .when b{color:var(--ink-2)}
-.law .use{margin-top:8px; display:flex; gap:5px; flex-wrap:wrap; align-items:center}
-.law .use .chip{padding:2px 8px; font-size:11.5px}
-/* ---------- game ---------- */
-.game-card{padding:20px; margin-top:14px}
-.game-top{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px}
-.game-top .round{font-size:13px; color:var(--muted)}
-.game-top .score{font-size:13px; font-weight:700; color:var(--accent-ink); background:var(--accent-soft); padding:5px 12px; border-radius:999px}
-.game-q{font-size:14px; color:var(--muted); margin-bottom:8px}
-.game-name{font-size:13px; color:var(--ink-2); font-weight:700; text-align:right; margin-bottom:6px}
-.game-formula{font-family:var(--mono); direction:ltr; unicode-bidi:isolate; font-size:15px; background:var(--paper-2); border:1px solid var(--line); border-radius:12px; padding:14px; text-align:center; line-height:1.8; overflow-x:auto; white-space:pre-wrap; word-break:break-word}
-.game-opts{display:grid; gap:8px; margin-top:14px}
-.game-opts button{text-align:right; border:1px solid var(--line); background:var(--paper); border-radius:12px; padding:12px 14px; font-size:14.5px; font-weight:600; transition:.15s}
-.game-opts button:hover{border-color:var(--accent)}
-.game-opts button.ok{border-color:var(--green); background:var(--green-soft); color:var(--green)}
-.game-opts button.no{border-color:var(--rose); background:var(--rose-soft); color:var(--rose)}
-.game-opts button:disabled{cursor:default}
-.game-foot{margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center}
-.game-foot .fb{font-size:13.5px; color:var(--ink-2); flex:1 1 160px}
-.result{text-align:center; padding:10px}
-.result .big{font-size:40px; font-weight:800; color:var(--accent-ink); font-variant-numeric:tabular-nums; line-height:1.2}
-.result p{color:var(--muted); font-size:13.5px; margin:6px 0 16px}
+.law .when{margin-top:12px; font-size:13px; color:var(--muted); line-height:1.85}
+.law .when b{color:var(--ink-2); font-weight:600}
+.law .use{margin-top:12px; display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.law .use .chip{padding:2px 10px; font-size:11.5px}
 
-/* ---------- footer / toast ---------- */
-footer.foot{margin-top:34px; text-align:center; font-size:11.5px; color:var(--muted); line-height:1.9}
-.toast{position:fixed; inset-inline:0; bottom:22px; margin:auto; width:max-content; max-width:90vw;
-  background:var(--ink); color:var(--bg); font-size:13.5px; padding:9px 16px; border-radius:999px; z-index:80;
-  opacity:0; transform:translateY(10px); transition:.25s; pointer-events:none}
+/* ---------- game ---------- */
+.game-card{padding:26px; margin-top:16px}
+.game-top{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px}
+.game-top .round{font-size:12.5px; color:var(--muted)}
+.game-top .score{font-size:12.5px; font-weight:600; color:var(--accent-ink); background:var(--accent-soft); padding:5px 13px; border-radius:999px}
+.game-q{font-size:13.5px; color:var(--muted); margin-bottom:12px}
+.game-name{font-size:14px; font-weight:700; color:var(--ink); margin-bottom:10px}
+.game-opts{display:grid; gap:9px; margin-top:16px}
+.game-opts button{text-align:right; border:1px solid var(--line); background:var(--card); border-radius:13px; padding:15px 17px; font-size:15px; font-weight:600; transition:.15s}
+.game-opts button:hover{border-color:var(--accent)}
+.game-opts button.ok{border-color:var(--ok); background:var(--ok-soft); color:var(--ok)}
+.game-opts button.no{border-color:var(--bad); background:var(--bad-soft); color:var(--bad)}
+.game-opts button:disabled{cursor:default}
+.game-foot{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.game-foot .fb{font-size:13.5px; color:var(--ink-2); flex:1 1 170px}
+.result{text-align:center; padding:14px}
+.result .big{font-size:44px; font-weight:700; color:var(--accent-ink); font-variant-numeric:tabular-nums; line-height:1.15}
+.result p{color:var(--muted); font-size:13.5px; margin:8px 0 20px}
+
+/* ---------- misc ---------- */
+footer.foot{margin-top:40px; text-align:center; font-size:11.5px; color:var(--muted); line-height:2}
+.toast{position:fixed; inset-inline:0; bottom:24px; margin:auto; width:max-content; max-width:90vw; background:var(--ink);
+  color:var(--page); font-size:13.5px; padding:10px 18px; border-radius:999px; z-index:80; opacity:0; transform:translateY(10px); transition:.25s; pointer-events:none}
 .toast.show{opacity:1; transform:none}
 
-@media (max-width:860px){
-  .qgrid{display:flex; flex-direction:column; align-items:stretch; gap:12px}
-  .aside{order:-1; position:static; display:block}
-  .aside{background:transparent; padding:0; border-radius:0}
-  .lawbar{display:flex; align-items:center; gap:8px; width:100%; text-align:right; background:var(--paper); border:1px solid var(--line); border-right:3px solid var(--accent); border-radius:12px; padding:8px 11px; box-shadow:var(--shadow); overflow:hidden}
-  .lawbar .lbn{font-size:11.5px; color:var(--accent-ink); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1 1 auto}
-  .lawbar .lbf{display:none}
-  .lawbar .lbx{font-size:10.5px; color:var(--muted); white-space:nowrap; flex:none}
-  .aside:not(.all) .lawpin{display:none}
-  .aside.all .lawpin{padding:9px 11px}
-  .aside .lawpin .nm{font-size:12.5px; margin-bottom:4px}
-  .aside .lawpin .f{font-size:11.5px; padding:6px 8px; line-height:1.5}
-  .aside .lawpin .w{display:none}
-  .aside .lawpin details{display:none}
-  .aside .lawpin .toggle{display:none}
-  .aside.all .lawpin{display:block}
-}
-@media (max-width:640px){
+@media (max-width:720px){
   body{font-size:15.5px}
-  .wrap{padding:0 12px 210px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .hero{padding:16px}
-  .hero h1{font-size:19px}
-  .qtext{font-size:16px; padding:14px}
-  .controls .btn{flex:1 1 44%; min-width:0; padding:11px 8px; font-size:13.5px}
-  .qrow{grid-template-columns:38px 1fr; gap:10px}
-  .qrow .right{grid-column:2; flex-direction:row; align-items:center; flex-wrap:wrap}
-  .topic-grid{grid-template-columns:1fr}
-  .step{padding:12px 13px}
-  .step .body{font-size:14.5px}
+  .wrap{padding:0 14px 210px}
+  .top-in{padding:12px 14px; gap:10px}
+  .brand span{display:none}
+  nav.tabs button{padding:6px 11px; font-size:13px}
+  .hero{padding:20px}
+  .ring{width:112px; height:112px}
+  .ring .num b{font-size:26px}
+  .qtext{font-size:16.5px; padding:18px}
+  .step{padding:16px 16px}
+  .controls .btn{flex:1 1 45%; min-width:0; font-size:13.5px; padding:12px 8px}
+  .qrow{grid-template-columns:34px 1fr; gap:11px}
+  .qrow .right{grid-column:2; display:flex; flex-direction:row; gap:6px; flex-wrap:wrap}
+  .pad{padding:18px}
+  .law{padding:16px 16px}
+  .game-card{padding:20px}
 }
-@media print{ header.top, .controls, .aside, nav.tabs{display:none} body{background:#fff} }
+@media print{header.top,.controls,.toast{display:none} body{background:#fff}}
+/* reserved */
 </style>
 </head>
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="brand">
-      <div class="dot">إ</div>
-      <div>
-        <b>الإحصاء التطبيقي</b>
-        <span>مراجعة الـ50 سؤال — مع الحل خطوة بخطوة</span>
-      </div>
-    </div>
+    <div class="brand">الإحصاء التطبيقي<span>مراجعة الـ50 سؤال</span></div>
     <nav class="tabs" id="tabs">
       <button data-view="home" class="on">الرئيسية</button>
       <button data-view="list">الأسئلة</button>
@@ -286,10 +243,7 @@ footer.foot{margin-top:34px; text-align:center; font-size:11.5px; color:var(--mu
 
 <main class="wrap" id="app"></main>
 <div class="toast" id="toast"></div>
-<footer class="foot">
-  الأسئلة والحلول من مادة الإحصاء التطبيقي بتاعتك — كل سؤال معاه مصدره من المحاضرات.<br>
-  تقدمك محفوظ على الجهاز ده لوحده.
-</footer>
+<footer class="foot">الأسئلة والحلول من مادة الإحصاء التطبيقي — كل سؤال معاه مصدره من المحاضرات.<br>تقدمك محفوظ على الجهاز ده لوحده.</footer>
 
 <script>
 window.QUESTIONS = [
@@ -2224,28 +2178,69 @@ function counts() {
 
 /* --- text helpers --- */
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-/* bidi: every formula / Latin run / number gets its own LTR span, Arabic stays RTL */
+/* ---- rich text: Arabic runs as RTL paragraphs, formulas as their own LTR blocks ---- */
 const MATHCH = /[0-9A-Za-z_^()\[\]{}<>|+\-*\/=.,:%]/;
-function mathify(text) {
-  const s = String(text); let out = ''; let i = 0;
-  while (i < s.length) {
-    if (MATHCH.test(s[i])) {
-      let j = i, last = i;
-      while (j < s.length) {
-        if (MATHCH.test(s[j])) { j++; last = j; }
-        else if (/\s/.test(s[j])) {
-          let k = j; while (k < s.length && /\s/.test(s[k])) k++;
-          if (k < s.length && MATHCH.test(s[k])) j = k; else break;
-        } else break;
-      }
-      const run = s.slice(i, last);
-      if (run.trim().length <= 1 && !/[0-9A-Za-z]/.test(run)) out += esc(run);
-      else out += '<bdi dir="ltr" class="m' + (/[A-Za-z0-9]/.test(run) ? '' : ' sym') + '">' + esc(run) + '</bdi>';
-      i = last;
-    } else { out += esc(s[i]); i++; }
+function groupRuns(line) {
+  const raw = []; let type = null, buf = '';
+  for (let i = 0; i < line.length; i++) {
+    let ch = line[i], t;
+    if (/\s/.test(ch)) {
+      let k = i, nx = '';
+      while (k < line.length && /\s/.test(line[k])) k++;
+      nx = line[k] || '';
+      t = nx && MATHCH.test(nx) ? 'm' : 'a';
+    } else t = MATHCH.test(ch) ? 'm' : 'a';
+    if (t !== type && buf) { raw.push({ t: type, v: buf }); buf = ''; }
+    type = t; buf += ch;
   }
+  if (buf) raw.push({ t: type, v: buf });
+  const merged = [];
+  raw.forEach(r => {
+    const last = merged[merged.length - 1];
+    if (last && last.t === r.t) last.v += r.v; else merged.push({ t: r.t, v: r.v });
+  });
+  return merged;
+}
+const pureSymbols = t => !/[A-Za-z0-9=]/.test(t);
+function mergeRuns(rs) {
+  const out = [];
+  rs.forEach(r => {
+    const prev = out[out.length - 1];
+    if (r.t === 'm' && pureSymbols(r.v) && prev && prev.t === 'a') { prev.v += r.v; return; }
+    if (prev && prev.t === r.t) { prev.v += r.v; return; }
+    out.push({ t: r.t, v: r.v });
+  });
   return out;
 }
+function inlineNums(html) {
+  return html.replace(/(\d+(?:[.,]\d+)?)/g, '<span class="inline-n">$1</span>');
+}
+function richLine(line) {
+  let html = '', prevWasAr = false;
+  mergeRuns(groupRuns(line)).forEach(r => {
+    let t = r.v.trim();
+    if (!t) return;
+    if (r.t === 'a') {
+      t = t.replace(/^[،,؛;]\s*/, '').replace(/\s*[،,]\s*$/, '');
+      if (!t) return;
+      html += '<p class="ar">' + inlineNums(esc(t)) + '</p>'; prevWasAr = true; return;
+    }
+    if (/[A-Za-z]/.test(t) || /=/.test(t)) {
+      if (prevWasAr) t = t.replace(/^[=:]\s*/, '');
+      if (!t) return;
+      html += '<div class="fblock">' + esc(t) + '</div>';
+    } else {
+      html += '<span class="inline-n">' + esc(t) + '</span> ';
+    }
+    prevWasAr = false;
+  });
+  return html;
+}
+function rich(text) {
+  return String(text).split('\n').map(l => l.trim()).filter(Boolean).map(richLine).join('');
+}
+function inlineText(text) { return inlineNums(esc(String(text))); }
+
 const qById = id => QUESTIONS.find(q => q.id === Number(id));
 const topicCounts = () => {
   const m = new Map();
@@ -2297,41 +2292,46 @@ document.getElementById('tabs').addEventListener('click', e => {
 });
 
 /* ---------- home ---------- */
+function ringSvg(pct) {
+  const r = 54, c = 2 * Math.PI * r, off = c * (1 - pct / 100);
+  return `<div class="ring"><svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+    <circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"></circle>
+    <circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round"
+      stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"></circle>
+  </svg><div class="num"><b>${pct}%</b><span>خلصت</span></div></div>`;
+}
 function renderHome() {
   const c = counts();
   const topics = topicCounts();
-  const lastId = S.last.id && qById(S.last.id) ? S.last.id : null;
-  const lastQ = lastId ? qById(lastId) : null;
+  const lastQ = S.last.id && qById(S.last.id) ? qById(S.last.id) : null;
   const nextUnfinished = (QUESTIONS.find(q => st(q.id) !== 'understood' && st(q.id) !== 'solved') || QUESTIONS[0]).id;
   app.innerHTML = `
   <section class="card hero">
-    <h1>أهلاً يا إمام</h1>
-    <p>البنك كامل: ${c.total} سؤال من مادة الإحصاء التطبيقي، كل سؤال بحله خطوة بخطوة. الشرح بيمشي معاك خطوة خطوة — إنت اللي بتضغط «الخطوة التالية».</p>
-    <div class="stats">
-      <div class="stat a"><b>${c.total}</b><span>إجمالي الأسئلة</span></div>
-      <div class="stat b"><b>${c.done}</b><span>محلول / متفهم</span></div>
-      <div class="stat c"><b>${c.review}</b><span>يحتاج مراجعة</span></div>
-      <div class="stat d"><b>${c.learning}</b><span>قيد التعلم</span></div>
-    </div>
-    <div class="progress-row">
-      <div class="lbl"><span>نسبة التقدم</span><span>${c.pct}%</span></div>
-      <div class="bar"><i style="width:${c.pct}%"></i></div>
-      <div class="lbl" style="margin-top:8px"><span>لسه ما بدأتش: ${c.new}</span><span>تم فهمه ${c.understood} · حُلّ بنفسي ${c.solved}</span></div>
+    <h1>أهلاً يا إمام — ${c.total} سؤال من مادة الإحصاء التطبيقي</h1>
+    <div class="ring-wrap">
+      ${ringSvg(c.pct)}
+      <div class="figures">
+        <div class="fig"><span>محلول / متفهم</span><b>${c.done}</b></div>
+        <div class="fig"><span>يحتاج مراجعة</span><b>${c.review}</b></div>
+        <div class="fig"><span>قيد التعلم</span><b>${c.learning}</b></div>
+        <div class="fig"><span>لسه ما بدأتش</span><b>${c.new}</b></div>
+      </div>
     </div>
     <div class="actions">
-      <button class="btn primary" onclick="go('#/q/${lastQ ? lastQ.id : nextUnfinished}')">${lastQ ? 'كمّل من حيث وقفت (سؤال ' + lastQ.id + ')' : 'ابدأ من أول سؤال'}</button>
+      <button class="btn primary" onclick="go('#/q/${lastQ ? lastQ.id : nextUnfinished}')">${lastQ ? 'كمّل من حيث وقفت' : 'ابدأ من أول سؤال'}</button>
       <button class="btn" onclick="go('#/list')">كل الأسئلة</button>
-      <button class="btn soft" onclick="go('#/laws')">القوانين</button>
+      <button class="btn" onclick="go('#/laws')">القوانين</button>
       <button class="btn" onclick="go('#/game')">لعبة القوانين</button>
     </div>
   </section>
 
   <div class="section-title"><h2>المواضيع</h2><span>اضغط على موضوع تشوف أسئلته</span></div>
-  <div class="topic-grid">
+  <div class="card">
     ${topics.map(t => `
-      <button class="topic-card" onclick="filterTopic('${esc(t.name)}')">
-        <div class="t1"><span>${esc(t.name)}</span><em>${t.done}/${t.n}</em></div>
-        <div class="mini"><i style="width:${Math.round(t.done / t.n * 100)}%"></i></div>
+      <button class="topic-row" onclick="filterTopic('${esc(t.name)}')">
+        <span class="tn">${esc(t.name)}</span>
+        <span class="tm">${t.done}/${t.n}</span>
+        <span class="tbar"><i style="width:${Math.round(t.done / t.n * 100)}%"></i></span>
       </button>`).join('')}
   </div>`;
 }
@@ -2418,59 +2418,49 @@ function paintQuestion() {
   const laws = lawsFor(q.id);
   const status = st(q.id);
   const body = q.steps.slice(0, idx + 1).map((s, i) => `
-    <div class="step">
+    <div class="step ${i === idx ? 'current' : ''}">
       <h5><i>${i + 1}</i>${esc(s.title)}${s.fixed ? '<span class="fixbadge">تصحيح حسابي</span>' : ''}</h5>
-      <div class="body">${s.body.split('\n').map(l => l.trim()).filter(Boolean)
-        .map(l => `<p class="${/قانون|قاعدة|القاعدة/.test(l) ? 'law' : ''}">${esc(l)}</p>`).join('')}</div>
-      ${s.fixed ? `<div class="fixnote"><b>تصحيح حسابي</b>${s.fixNote ? ' — ' + esc(s.fixNote) : ' — الرقم اللي كان مقطوع أو غلط في المصدر اتصلح، والباقي زي ما هو.'}</div>` : ''}
+      ${rich(s.body)}
+      ${s.fixed ? `<div class="fixnote">${s.fixNote ? esc(s.fixNote) : 'الرقم اللي كان مقطوع أو غلط في المصدر اتصلح، والباقي زي ما هو.'}</div>` : ''}
       ${UI.explain === i ? explainBlock(q, i) : ''}
     </div>`).join('');
 
   document.getElementById('qwrap').innerHTML = `
   <div class="qhead">
-    <button class="btn ghost" onclick="go('#/list')">→ كل الأسئلة</button>
+    <button class="btn ghost" onclick="go('#/list')">كل الأسئلة</button>
     <span class="n">السؤال ${q.id} من ${QUESTIONS.length}</span>
-    <span class="badge topic">${esc(q.topic)}</span>
+    <span class="badge">${esc(q.topic)}</span>
     <span class="badge ${q.difficulty}">${DIFF[q.difficulty] || q.difficulty}</span>
     <span class="badge st-${status}">${STATUS_LABEL[status]}</span>
   </div>
-  <div class="qgrid">
-    <div>
-      <div class="qtext">${mathify(q.question)}
-        <span class="src">المصدر: <span dir="ltr" style="unicode-bidi:isolate">${esc(q.source)}</span></span>
-      </div>
-      ${q.options && q.options.length ? `<ul class="options">${q.options.map(o => `<li>${mathify(o)}</li>`).join('')}</ul>` : ''}
-      <div class="stepcount">
-        <span>الخطوة ${idx + 1} من ${total}</span>
-        <span class="dots">${q.steps.map((_, i) => `<i class="${i <= idx ? 'on' : ''}"></i>`).join('')}</span>
-      </div>
-      <div class="steps">${body}</div>
-      ${UI.hint ? hintBlock(q, idx) : ''}
-      ${all ? answerBlock(q, status) : ''}
-      <div class="controls">
-        <button class="btn" onclick="toggleHint()">تلميح</button>
-        <button class="btn" onclick="explainStep()">شرح الخطوة</button>
-        <button class="btn" onclick="showSolution()" ${all ? 'disabled' : ''}>أرني الحل</button>
-        <button class="btn ${all ? '' : 'primary'}" onclick="nextStep()" ${all ? 'disabled' : ''}>الخطوة التالية</button>
-        <button class="btn ${all ? 'primary' : ''}" onclick="nextQuestion()">السؤال التالي</button>
-      </div>
-    </div>
-    <aside class="aside" id="aside">
-      <button class="lawbar" onclick="document.getElementById('aside').classList.toggle('all')">
-        <span class="lbn">القانون: ${laws.length ? esc(laws[0].name) : 'قاعدة/تعريف — شوف تبويب القوانين'}</span>
-        ${laws.length ? `<span class="lbf">${esc(laws[0].formula)}</span>` : ''}
-        ${laws.length > 1 ? `<span class="lbx">+${laws.length - 1} قانون تاني · اعرضهم</span>` : `<span class="lbx">معنى الرموز</span>`}
-      </button>
-      ${laws.length ? laws.slice(0, 3).map(l => `
-        <div class="lawpin" id="pin-${l.key}">
-          <h4>القانون المستخدم</h4>
-          <div class="nm" style="font-weight:700;font-size:13.5px;margin-bottom:6px">${esc(l.name)}</div>
-          <div class="f">${esc(l.formula)}</div>
-          <button class="toggle" onclick="this.parentNode.classList.toggle('open')">تكبير / تصغير</button>
-          <details><summary>معنى الرموز</summary><ul>${l.symbols.map(([k, v]) => `<li><bdi class="mono">${esc(k)}</bdi> = ${esc(v)}</li>`).join('')}</ul></details>
-          <div class="w">${esc(l.when)}</div>
-        </div>`).join('') + (laws.length > 3 ? `<div class="lawpin"><div class="w">وفيه ${laws.length - 3} قوانين تانية للسؤال ده في تبويب «القوانين».</div></div>` : '') : `<div class="lawpin"><h4>القانون المستخدم</h4><div class="w">السؤال ده قائم على تعريف/قاعدة — شوف تبويب «القوانين».</div></div>`}
-    </aside>
+  <div class="qtext">${inlineText(q.question)}
+    <span class="src">المصدر: <span dir="ltr" style="unicode-bidi:isolate">${esc(q.source)}</span></span>
+  </div>
+  ${q.options && q.options.length ? `<ul class="options">${q.options.map(o => `<li>${inlineText(o)}</li>`).join('')}</ul>` : ''}
+
+  ${laws.length ? `<div class="lawpin">
+      <h4>القانون المستخدم</h4>
+      <div class="nm">${esc(laws[0].name)}</div>
+      <div class="fblock">${esc(laws[0].formula)}</div>
+      <details><summary>معنى الرموز${laws.length > 1 ? ' · و' + (laws.length - 1) + ' قانون تاني للسؤال' : ''}</summary>
+        <ul>${laws.map(l => `<li><b>${esc(l.name)}</b>${l === laws[0] ? '' : `: <span class="fblock" style="display:inline-block;margin:6px 0;padding:4px 8px">${esc(l.formula)}</span>`}
+          <ul>${l.symbols.map(([k, v]) => `<li><bdi dir="ltr">${esc(k)}</bdi> = ${esc(v)}</li>`).join('')}</ul></li>`).join('')}</ul>
+      </details>
+    </div>` : ''}
+
+  <div class="stepcount">
+    <span>الخطوة ${idx + 1} من ${total}</span>
+    <span class="dots">${q.steps.map((_, i) => `<i class="${i <= idx ? 'on' : ''}"></i>`).join('')}</span>
+  </div>
+  <div class="steps">${body}</div>
+  ${UI.hint ? hintBlock(q, idx) : ''}
+  ${all ? answerBlock(q, status) : ''}
+  <div class="controls">
+    <button class="btn" onclick="toggleHint()">تلميح</button>
+    <button class="btn" onclick="explainStep()">شرح الخطوة</button>
+    <button class="btn" onclick="showSolution()" ${all ? 'disabled' : ''}>أرني الحل</button>
+    <button class="btn ${all ? '' : 'primary'}" onclick="nextStep()" ${all ? 'disabled' : ''}>الخطوة التالية</button>
+    <button class="btn ${all ? 'primary' : ''}" onclick="nextQuestion()">السؤال التالي</button>
   </div>`;
 }
 
@@ -2478,10 +2468,9 @@ function hintBlock(q, idx) {
   const law = lawsFor(q.id)[0];
   const step = q.steps[idx];
   return `<div class="hint"><h6>تلميح</h6>
-    المسألة ${q.steps.length} خطوات وإنت عند «${esc(step.title)}».
-    ${law ? `القانون اللي محتاجه اسمه «${esc(law.name)}» — موجود في اللوحة اللي جنب السؤال.` : 'راجع القاعدة اللي في تبويب «القوانين».'}
-    جرّب تحدد المعطيات والمطلوب الأول قبل ما تبص على الحل.
-    <div class="note" style="font-size:11.5px;color:var(--muted);margin-top:6px">مفيش إجابة هنا — دي مجرد دفعة تبدأ بيها.</div>
+    <p class="ar">المسألة ${q.steps.length} خطوات وإنت عند «${esc(step.title)}».</p>
+    ${law ? `<p class="ar">القانون اللي محتاجه اسمه «${esc(law.name)}» — موجود فوق السؤال.</p>` : ''}
+    <p class="ar">جرّب تحدد المعطيات والمطلوب الأول قبل ما تبص على الحل. مفيش إجابة هنا — دي مجرد دفعة تبدأ بيها.</p>
   </div>`;
 }
 
@@ -2489,19 +2478,17 @@ function explainBlock(q, i) {
   const s = q.steps[i];
   const lines = s.body.split('\n').map(x => x.trim()).filter(Boolean);
   const lab = l => /قانون|قاعدة|القاعدة|تعريف/.test(l) ? 'القانون' : (/تعويض|التعويض/.test(l) ? 'التعويض بالأرقام' : (/ناتج|نتيجة|النتيجة|قرار|approx/.test(l) ? 'الناتج' : 'الشرح'));
-  const syms = symbolsIn(s.body);
   return `<div class="explain">
     <h6>شرح الخطوة ${i + 1} بشكل أبسط</h6>
-    <ul>${lines.map(l => `<li><b>${lab(l)}:</b> ${mathify(l)}</li>`).join('')}</ul>
-    ${syms.length ? `<div style="margin-top:8px;font-size:12.5px"><b>الرموز هنا:</b> ${syms.map(([k, v]) => `<bdi class="mono">${esc(k)}</bdi> = ${esc(v)}`).join(' · ')}</div>` : ''}
-    <div class="note">ده نفس كلام الخطوة من الملف، مفكوك سطر سطر — مفيش رقم أو قانون اتغير.</div>
+    ${lines.map(l => `<p class="ar"><b>${lab(l)}:</b></p>${rich(l)}`).join('')}
+    <p class="ar" style="font-size:12px;color:var(--muted)">ده نفس كلام الخطوة من الملف، مفكوك سطر سطر — مفيش رقم أو قانون اتغير.</p>
   </div>`;
 }
 
 function answerBlock(q, status) {
   return `<div class="answer-card">
       <b>الإجابة النهائية</b>
-      <div class="val">${mathify(q.answer)}</div>
+      <div class="val">${inlineText(q.answer)}</div>
     </div>
     <div class="status-row">
       <div class="lab">قيّم نفسك في السؤال ده:</div>
@@ -2566,7 +2553,7 @@ function renderLaws() {
       ${groups.get(t).map(l => `
         <div class="law">
           <div class="nm">${esc(l.name)}</div>
-          <div class="f">${esc(l.formula)}</div>
+          <div class="fblock">${esc(l.formula)}</div>
           <div class="sym"><dl>${l.symbols.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
           <div class="when"><b>إمتى تستخدمه:</b> ${esc(l.when)}</div>
           <div class="use"><span class="small muted">أسئلة:</span>${(l.ids || []).map(id => `<button class="chip" onclick="go('#/q/${id}')">${id}</button>`).join('')}</div>
@@ -2647,12 +2634,12 @@ function renderGame() {
     </div>
     <div class="game-q">${esc(it.prompt)}</div>
     <div class="game-name">${esc(it.law.name)}</div>
-    <div class="game-formula">${esc(it.formula)}</div>
+    <div class="fblock" style="text-align:center;font-size:14.5px;padding:16px">${esc(it.formula)}</div>
     <div class="game-opts">
       ${it.options.map((o, k) => {
         let cls = '';
         if (a !== null) cls = k === it.correct ? 'ok' : (k === a ? 'no' : '');
-        return `<button class="${cls}" ${a !== null ? 'disabled' : ''} onclick="answerGame(${k})">${it.mode === 'name' ? esc(o) : `<span class="mono">${esc(o)}</span>`}</button>`;
+        return `<button class="${cls}" ${a !== null ? 'disabled' : ''} onclick="answerGame(${k})">${esc(o)}</button>`;
       }).join('')}
     </div>
     <div class="game-foot">
