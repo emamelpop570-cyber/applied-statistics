@@ -1,0 +1,158 @@
+/* ============================================================
+   app core: state (localStorage), helpers, router
+   The tutor reads the steps straight from QUESTIONS[i].steps.
+   No AI calls anywhere: to plug an LLM later, replace explain()
+   and hint() with a fetch to your model; everything else stays.
+   ============================================================ */
+const KEY = 'stats50.progress.v1';
+const STATUS = [
+  { k: 'new',        label: 'لم يبدأ' },
+  { k: 'learning',   label: 'قيد التعلم' },
+  { k: 'understood', label: 'تم فهمه' },
+  { k: 'review',     label: 'يحتاج مراجعة' },
+  { k: 'solved',     label: 'حُلّ بنفسي' }
+];
+const STATUS_LABEL = Object.fromEntries(STATUS.map(s => [s.k, s.label]));
+const DIFF = { easy: 'سهل', medium: 'متوسط', hard: 'صعب' };
+
+const DEFAULT_STATE = () => ({ v: 1, status: {}, step: {}, last: { view: 'home', id: null }, topic: 'all', diff: 'all', scroll: 0, best: 0, plays: 0 });
+
+let S = load();
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return DEFAULT_STATE();
+    const p = JSON.parse(raw);
+    const base = DEFAULT_STATE();
+    return Object.assign(base, p, { status: p.status || {}, step: p.step || {}, last: Object.assign(base.last, p.last || {}) });
+  } catch (e) { return DEFAULT_STATE(); }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { toast('مش قادر أحفظ التقدم على المتصفح ده'); }
+}
+function st(id) { return S.status[id] || 'new'; }
+function stepOf(id) { return Math.min(S.step[id] || 0, QUESTIONS[id - 1].steps.length - 1); }
+function isDone(id) { const s = st(id); return s === 'understood' || s === 'solved'; }
+
+function counts() {
+  const c = { new: 0, learning: 0, understood: 0, review: 0, solved: 0 };
+  QUESTIONS.forEach(q => { c[st(q.id)]++; });
+  const done = c.understood + c.solved;
+  return Object.assign(c, { done, total: QUESTIONS.length, pct: Math.round(done / QUESTIONS.length * 100) });
+}
+
+/* --- text helpers --- */
+const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+/* ---- rich text: Arabic runs as RTL paragraphs, formulas as their own LTR blocks ---- */
+const MATHCH = /[0-9A-Za-z_^()\[\]{}<>|+\-*\/=.,:%]/;
+function groupRuns(line) {
+  const raw = []; let type = null, buf = '';
+  for (let i = 0; i < line.length; i++) {
+    let ch = line[i], t;
+    if (/\s/.test(ch)) {
+      let k = i, nx = '';
+      while (k < line.length && /\s/.test(line[k])) k++;
+      nx = line[k] || '';
+      t = nx && MATHCH.test(nx) ? 'm' : 'a';
+    } else t = MATHCH.test(ch) ? 'm' : 'a';
+    if (t !== type && buf) { raw.push({ t: type, v: buf }); buf = ''; }
+    type = t; buf += ch;
+  }
+  if (buf) raw.push({ t: type, v: buf });
+  const merged = [];
+  raw.forEach(r => {
+    const last = merged[merged.length - 1];
+    if (last && last.t === r.t) last.v += r.v; else merged.push({ t: r.t, v: r.v });
+  });
+  return merged;
+}
+const pureSymbols = t => !/[A-Za-z0-9=]/.test(t);
+function mergeRuns(rs) {
+  const out = [];
+  rs.forEach(r => {
+    const prev = out[out.length - 1];
+    if (r.t === 'm' && pureSymbols(r.v) && prev && prev.t === 'a') { prev.v += r.v; return; }
+    if (prev && prev.t === r.t) { prev.v += r.v; return; }
+    out.push({ t: r.t, v: r.v });
+  });
+  return out;
+}
+function inlineNums(html) {
+  return html.replace(/(\d+(?:[.,]\d+)?)/g, '<span class="inline-n">$1</span>');
+}
+function richLine(line) {
+  let html = '', prevWasAr = false;
+  mergeRuns(groupRuns(line)).forEach(r => {
+    let t = r.v.trim();
+    if (!t) return;
+    if (r.t === 'a') {
+      t = t.replace(/^[،,؛;]\s*/, '').replace(/\s*[،,]\s*$/, '');
+      if (!t) return;
+      html += '<p class="ar">' + inlineNums(esc(t)) + '</p>'; prevWasAr = true; return;
+    }
+    if (/[A-Za-z]/.test(t) || /=/.test(t)) {
+      if (prevWasAr) t = t.replace(/^[=:]\s*/, '');
+      if (!t) return;
+      html += '<div class="fblock">' + esc(t) + '</div>';
+    } else {
+      html += '<span class="inline-n">' + esc(t) + '</span> ';
+    }
+    prevWasAr = false;
+  });
+  return html;
+}
+function rich(text) {
+  return String(text).split('\n').map(l => l.trim()).filter(Boolean).map(richLine).join('');
+}
+function inlineText(text) { return inlineNums(esc(String(text))); }
+
+const qById = id => QUESTIONS.find(q => q.id === Number(id));
+const topicCounts = () => {
+  const m = new Map();
+  QUESTIONS.forEach(q => {
+    if (!m.has(q.topic)) m.set(q.topic, { n: 0, done: 0, ids: [] });
+    const t = m.get(q.topic); t.n++; t.ids.push(q.id); if (isDone(q.id)) t.done++;
+  });
+  return [...m.entries()].map(([name, v]) => ({ name, ...v })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, 'ar'));
+};
+
+let toastT;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* --- router: #/home | #/list | #/q/<id> | #/laws | #/game --- */
+const app = document.getElementById('app');
+function go(hash) {
+  if (location.hash === hash) render();
+  else location.hash = hash;
+}
+function parseHash() {
+  const h = (location.hash || '#/home').replace(/^#\/?/, '');
+  const [view, arg] = h.split('/');
+  if (view === 'q' && arg) return { view: 'q', id: Number(arg) };
+  if (['home', 'list', 'laws', 'game'].includes(view)) return { view };
+  return { view: 'home' };
+}
+function render() {
+  const r = parseHash();
+  S.last.view = r.view; if (r.id) S.last.id = r.id; save();
+  document.querySelectorAll('#tabs button').forEach(b => {
+    const v = b.dataset.view;
+    b.classList.toggle('on', v === r.view || (r.view === 'q' && v === 'list'));
+  });
+  if (r.view === 'q') renderQuestion(r.id);
+  else if (r.view === 'list') renderList();
+  else if (r.view === 'laws') renderLaws();
+  else if (r.view === 'game') renderGame();
+  else renderHome();
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+}
+window.addEventListener('hashchange', render);
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  go('#/' + b.dataset.view);
+});
